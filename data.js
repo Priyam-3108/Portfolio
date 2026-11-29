@@ -1,404 +1,448 @@
 /* ========================================
-   NAVIGATION - MOBILE MENU
+   NAVIGATION - MOBILE DRAWER
    ======================================== */
 
 let menuOpen = false;
 
-/**
- * Toggles the mobile navigation menu
- */
 function toggleMenu() {
-    const navitems = document.getElementById("navitems");
-    const menuButton = document.querySelector(".nev-menu");
+    const drawer = document.getElementById('mobile-drawer');
+    const menuButton = document.querySelector('.nev-menu');
+    if (!drawer || !menuButton) return;
 
     menuOpen = !menuOpen;
-
-    if (menuOpen) {
-        navitems.classList.add("active");
-        menuButton.setAttribute("aria-expanded", "true");
-        // Prevent body scroll when menu is open
-        document.body.style.overflow = "hidden";
-    } else {
-        navitems.classList.remove("active");
-        menuButton.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-    }
+    drawer.classList.toggle('active', menuOpen);
+    drawer.setAttribute('aria-hidden', String(!menuOpen));
+    menuButton.setAttribute('aria-expanded', String(menuOpen));
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
 }
 
-/**
- * Closes the mobile navigation menu
- */
 function closeMenu() {
-    const navitems = document.getElementById("navitems");
-    const menuButton = document.querySelector(".nev-menu");
+    const drawer = document.getElementById('mobile-drawer');
+    const menuButton = document.querySelector('.nev-menu');
+    if (!drawer || !menuButton || !menuOpen) return;
 
-    if (window.innerWidth <= 768 && menuOpen) {
-        navitems.classList.remove("active");
-        menuButton.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-        menuOpen = false;
-    }
+    menuOpen = false;
+    drawer.classList.remove('active');
+    drawer.setAttribute('aria-hidden', 'true');
+    menuButton.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
 }
 
-/**
- * Close menu when clicking outside
- */
-document.addEventListener('click', function (event) {
-    const navitems = document.getElementById("navitems");
-    const menuButton = document.querySelector(".nev-menu");
-
-    if (menuOpen &&
-        !navitems.contains(event.target) &&
-        !menuButton.contains(event.target)) {
-        closeMenu();
-    }
-});
-
-/**
- * Handle window resize - close menu if switching to desktop
- */
-window.addEventListener('resize', function () {
+window.addEventListener('resize', () => {
     if (window.innerWidth > 768 && menuOpen) {
         closeMenu();
     }
 });
 
 /* ========================================
-   SCROLL ANIMATIONS - INTERSECTION OBSERVER
+   LIVE BHAVNAGAR IST CLOCK
    ======================================== */
 
-/**
- * Observes elements and adds reveal animation when they enter viewport
- */
-function initScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+function initLiveClock() {
+    const el = document.getElementById('live-clock');
+    if (!el) return;
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('reveal');
-                // Optional: unobserve after revealing to improve performance
-                // observer.unobserve(entry.target);
-            }
+    function update() {
+        try {
+            const now = new Date();
+            const ist = now.toLocaleTimeString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            });
+            el.textContent = `Bhavnagar · ${ist} IST`;
+        } catch (_) {
+            el.textContent = 'Bhavnagar · IST';
+        }
+    }
+
+    update();
+    setInterval(update, 30000);
+}
+
+/* ========================================
+   INTERACTIVE SPLIT-STAGE CASE STUDIES
+   ======================================== */
+
+const CASE_STAGE_DATA = {
+    rideforti: {
+        filename: 'rideforti.architecture.json',
+        badge: 'Confidential',
+        title: 'RideForti System Flow',
+        subtitle: 'Balance aware payout retries, per role OTP verification, and cancellation previews.',
+        flow: [
+            { step: '01 · Flutter Client', detail: 'Per role OTP ride auth & live GPS' },
+            { step: '02 · Laravel 10 API', detail: 'Cancellation preview before execute' },
+            { step: '03 · Gemini AI OCR', detail: 'Automated driver & guard ID parsing' },
+            { step: '04 · Stripe Connect', detail: 'Split payouts + balance aware retries' },
+            { step: '05 · MySQL + Firestore', detail: 'Transactional core mirrored to real time' }
+        ],
+        metrics: [
+            { label: 'Core challenge', value: 'Splitting fares across driver and security escorts.' },
+            { label: 'Reliability', value: 'Idempotent webhook & payout retry queue.' }
+        ]
+    },
+    livestockpro: {
+        filename: 'livestockpro.agent.py',
+        badge: 'Confidential',
+        title: 'LivestockPro AI & Monolith',
+        subtitle: 'Tenant isolated Laravel monolith paired with a FastAPI natural language SQL agent.',
+        flow: [
+            { step: '01 · Tenant Portal', detail: '286 schema migrations, query layer isolation' },
+            { step: '02 · Nightly Pipeline', detail: 'Automated herd valuation batch job' },
+            { step: '03 · FastAPI Service', detail: 'OpenAI Agents SDK natural language query' },
+            { step: '04 · ID Indirection', detail: 'Hallucination safe price & record mapping' },
+            { step: '05 · Stripe Billing', detail: 'Multi tenant subscription enforcement' }
+        ],
+        metrics: [
+            { label: 'Safety guard', value: 'ID indirection prevents fabricated AI prices.' },
+            { label: 'Data boundary', value: 'Strict tenant scoping at query layer.' }
+        ]
+    },
+    merchdominator: {
+        filename: 'merchdominator.router.php',
+        badge: 'Confidential',
+        title: 'MerchDominator Data Router',
+        subtitle: 'Polyglot persistence routing queries across MySQL, MongoDB, and Elasticsearch.',
+        flow: [
+            { step: '01 · Scraper Worker', detail: 'Isolated Amazon data ingestion service' },
+            { step: '02 · Laravel 8 + Redis', detail: 'Credit gated AI listing & queue throttling' },
+            { step: '03 · Elasticsearch', detail: 'Full text trademark conflict indexing' },
+            { step: '04 · MongoDB', detail: 'High volume niche product catalog' },
+            { step: '05 · MySQL', detail: 'Accounts, credits, and billing state' }
+        ],
+        metrics: [
+            { label: 'Cost control', value: 'Redis credit gates protect free tier AI.' },
+            { label: 'Search speed', value: 'Dedicated Elasticsearch trademark pipeline.' }
+        ]
+    }
+};
+
+function initSplitStage() {
+    const items = document.querySelectorAll('.case-item[data-case]');
+    const filenameEl = document.getElementById('stage-filename');
+    const badgeEl = document.getElementById('stage-badge');
+    const titleEl = document.getElementById('stage-title');
+    const subtitleEl = document.getElementById('stage-subtitle');
+    const flowEl = document.getElementById('stage-flow');
+    const metricsEl = document.getElementById('stage-metrics');
+
+    if (!items.length || !flowEl || !metricsEl) return;
+
+    function renderStage(key) {
+        const data = CASE_STAGE_DATA[key];
+        if (!data) return;
+
+        filenameEl.textContent = data.filename;
+        badgeEl.textContent = data.badge;
+        titleEl.textContent = data.title;
+        subtitleEl.textContent = data.subtitle;
+
+        flowEl.innerHTML = data.flow.map((row) => `
+            <div class="stage-flow-row">
+                <span class="stage-flow-label">${row.step}</span>
+                <span class="stage-flow-status">${row.detail}</span>
+            </div>
+        `).join('');
+
+        metricsEl.innerHTML = data.metrics.map((m) => `
+            <div class="stage-metric-box">
+                <dt class="mono">${m.label}</dt>
+                <dd>${m.value}</dd>
+            </div>
+        `).join('');
+    }
+
+    items.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            items.forEach((b) => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            renderStage(btn.dataset.case);
         });
-    }, observerOptions);
-
-    // Observe sections
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(section);
     });
 
-    // Observe skill category cards
-    const skillBoxes = document.querySelectorAll('.skill-category');
-    skillBoxes.forEach((box, index) => {
-        box.style.opacity = '0';
-        box.style.transform = 'translateY(20px)';
-        box.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
-        observer.observe(box);
-    });
+    renderStage('rideforti');
+}
 
-    // Observe project cards
-    const projects = document.querySelectorAll('.project-card');
-    projects.forEach((project, index) => {
-        project.style.opacity = '0';
-        project.style.transform = 'translateY(30px)';
-        project.style.transition = `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`;
-        observer.observe(project);
+/* ========================================
+   3D POINTER TILT ON STAGE
+   ======================================== */
+
+function initCardTilt() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    if (reduceMotion || isTouch) return;
+
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+        let rafId = null;
+
+        card.addEventListener('pointermove', (e) => {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                const rotateX = (-y * 5).toFixed(2);
+                const rotateY = (x * 5).toFixed(2);
+                card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+        });
+
+        card.addEventListener('pointerleave', () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            card.style.transform = '';
+        });
     });
 }
 
-// Add reveal class styles
-const style = document.createElement('style');
-style.textContent = `
-    .reveal {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-    }
-`;
-document.head.appendChild(style);
-
 /* ========================================
-   ACTIVE NAVIGATION HIGHLIGHT
+   COPY EMAIL TO CLIPBOARD
    ======================================== */
 
-/**
- * Highlights the active navigation item based on scroll position
- */
+function initCopyEmail() {
+    const btn = document.getElementById('copy-email-btn');
+    const emailEl = document.getElementById('contact-email');
+    if (!btn || !emailEl) return;
+
+    btn.addEventListener('click', async () => {
+        const text = emailEl.textContent.trim();
+        try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Copied';
+            setTimeout(() => {
+                btn.textContent = 'Copy';
+            }, 2000);
+        } catch (_) {
+            btn.textContent = 'Select';
+        }
+    });
+}
+
+/* ========================================
+   SCROLL ANIMATIONS & TAGLINE REVEAL
+   ======================================== */
+
+function initScrollAnimations() {
+    const targets = document.querySelectorAll('.reveal-target');
+    if (!targets.length) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+        targets.forEach((el) => el.classList.add('reveal'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    targets.forEach((el) => observer.observe(el));
+}
+
+function initTaglineReveal() {
+    const statement = document.getElementById('tagline-statement');
+    if (!statement) return;
+
+    const words = statement.textContent.trim().split(/\s+/);
+    statement.innerHTML = words
+        .map((word) => `<span class="reveal-word">${word}</span>`)
+        .join(' ');
+
+    const wordEls = Array.from(statement.querySelectorAll('.reveal-word'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+        wordEls.forEach((el) => el.classList.add('is-visible'));
+        return;
+    }
+
+    let ticking = false;
+    function updateWords() {
+        ticking = false;
+        const rect = statement.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const start = vh * 0.85;
+        const end = vh * 0.35;
+        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height * 0.35)));
+        const activeCount = Math.floor(progress * wordEls.length);
+
+        wordEls.forEach((el, idx) => {
+            el.classList.toggle('is-visible', idx <= activeCount);
+        });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) updateWords();
+        });
+    }, { threshold: 0 });
+    observer.observe(statement);
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateWords);
+        }
+    }, { passive: true });
+}
+
+/* ========================================
+   LEGAL MODAL
+   ======================================== */
+
+const LEGAL_DATA = {
+    privacy: {
+        title: 'Privacy policy',
+        subtitle: 'How contact form data is handled on this portfolio.',
+        body: 'Information submitted through the contact form is transmitted via EmailJS solely to respond to your inquiry. No advertising trackers or analytics cookies are stored by this site.'
+    },
+    terms: {
+        title: 'Terms of use',
+        subtitle: 'Portfolio showcase and client confidentiality.',
+        body: 'Case studies for Crest Infosystems clients summarize architectural responsibilities without exposing proprietary source code, credentials, or confidential client assets.'
+    }
+};
+
+function initInfoModal() {
+    const modal = document.getElementById('info-modal');
+    const closeBtn = document.getElementById('modal-close');
+    const titleEl = document.getElementById('modal-title');
+    const subtitleEl = document.getElementById('modal-subtitle');
+    const bodyEl = document.getElementById('modal-body');
+
+    if (!modal || !closeBtn || !titleEl || !subtitleEl || !bodyEl) return;
+
+    function closeModal() {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-legal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const data = LEGAL_DATA[btn.dataset.legal];
+            if (!data) return;
+            titleEl.textContent = data.title;
+            subtitleEl.textContent = data.subtitle;
+            bodyEl.textContent = data.body;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            closeBtn.focus();
+        });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+}
+
+/* ========================================
+   ACTIVE NAVIGATION & SMOOTH SCROLL
+   ======================================== */
+
 function updateActiveNavigation() {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.navitems a');
+    let current = 'home';
 
-    let current = '';
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-
-        if (window.pageYOffset >= sectionTop - 200) {
+    sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 220) {
             current = section.getAttribute('id');
         }
     });
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
+    navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
     });
 }
 
-// Debounce function for scroll events
-function debounce(func, wait = 10) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
+function initNavbarScroll() {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(() => {
+                updateActiveNavigation();
+                ticking = false;
+            });
+        }
+    }, { passive: true });
 }
 
-// Add scroll event listener with debouncing
-window.addEventListener('scroll', debounce(updateActiveNavigation));
-
-/* ========================================
-   SMOOTH SCROLL BEHAVIOR
-   ======================================== */
-
-/**
- * Adds smooth scrolling to anchor links
- */
 function initSmoothScroll() {
-    const links = document.querySelectorAll('a[href^="#"]');
-
-    links.forEach(link => {
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
-
-            // Skip if it's just "#"
-            if (href === '#') return;
-
+            if (!href || href === '#') return;
             const target = document.querySelector(href);
-
             if (target) {
                 e.preventDefault();
-
-                // Close mobile menu if open
                 closeMenu();
-
-                // Smooth scroll to target
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-
-                // Update URL without jumping
-                history.pushState(null, null, href);
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.pushState(null, '', href);
             }
         });
     });
 }
 
 /* ========================================
-   SCROLL TO TOP BUTTON
+   FORM VALIDATION
    ======================================== */
 
-/**
- * Creates and manages scroll-to-top button
- */
-function initScrollToTop() {
-    // Create button
-    const scrollBtn = document.createElement('button');
-    scrollBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-    scrollBtn.className = 'scroll-to-top';
-    scrollBtn.setAttribute('aria-label', 'Scroll to top');
-    scrollBtn.style.cssText = `
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background-color: var(--color-primary);
-        color: white;
-        border: none;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
-        z-index: 999;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    `;
-
-    document.body.appendChild(scrollBtn);
-
-    // Show/hide button based on scroll position
-    window.addEventListener('scroll', debounce(() => {
-        if (window.pageYOffset > 300) {
-            scrollBtn.style.opacity = '1';
-            scrollBtn.style.visibility = 'visible';
-        } else {
-            scrollBtn.style.opacity = '0';
-            scrollBtn.style.visibility = 'hidden';
-        }
-    }));
-
-    // Scroll to top on click
-    scrollBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-
-    // Hover effect
-    scrollBtn.addEventListener('mouseenter', () => {
-        scrollBtn.style.transform = 'translateY(-5px)';
-        scrollBtn.style.backgroundColor = 'var(--color-secondary)';
-    });
-
-    scrollBtn.addEventListener('mouseleave', () => {
-        scrollBtn.style.transform = 'translateY(0)';
-        scrollBtn.style.backgroundColor = 'var(--color-primary)';
-    });
-}
-
-/* ========================================
-   NAVBAR BACKGROUND ON SCROLL
-   ======================================== */
-
-/**
- * Adds background to navbar when scrolling
- */
-function initNavbarScroll() {
-    const navbar = document.getElementById('navbar');
-
-    window.addEventListener('scroll', debounce(() => {
-        if (window.pageYOffset > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    }));
-}
-
-/* ========================================
-   LAZY LOADING IMAGES
-   ======================================== */
-
-/**
- * Implements lazy loading for images
- */
-function initLazyLoading() {
-    const images = document.querySelectorAll('img[loading="lazy"]');
-
-    if ('loading' in HTMLImageElement.prototype) {
-        // Browser supports native lazy loading
-        images.forEach(img => {
-            if (img.dataset.src) {
-                img.src = img.dataset.src;
-            }
-        });
-    } else {
-        // Fallback for browsers that don't support lazy loading
-        const imageObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    if (img.dataset.src) {
-                        img.src = img.dataset.src;
-                    }
-                    img.classList.add('loaded');
-                    observer.unobserve(img);
-                }
-            });
-        });
-
-        images.forEach(img => imageObserver.observe(img));
-    }
-}
-
-/* ========================================
-   FORM VALIDATION ENHANCEMENT
-   ======================================== */
-
-/**
- * Adds real-time form validation
- */
 function initFormValidation() {
     const form = document.getElementById('form');
-    const inputs = form.querySelectorAll('input, textarea');
+    if (!form) return;
 
-    inputs.forEach(input => {
-        input.addEventListener('blur', function () {
-            validateField(this);
-        });
-
+    form.querySelectorAll('input, textarea').forEach((input) => {
+        input.addEventListener('blur', function () { validateField(this); });
         input.addEventListener('input', function () {
-            if (this.classList.contains('error')) {
-                validateField(this);
-            }
+            if (this.classList.contains('error')) validateField(this);
         });
     });
 }
 
-/**
- * Validates a single form field
- * @param {HTMLElement} field - The form field to validate
- */
 function validateField(field) {
     const value = field.value.trim();
-
     if (field.hasAttribute('required') && !value) {
-        showError(field, 'This field is required');
+        showError(field, 'This field is required.');
         return false;
     }
-
-    if (field.type === 'email' && value) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(value)) {
-            showError(field, 'Please enter a valid email address');
-            return false;
-        }
+    if (field.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        showError(field, 'Enter a valid email address.');
+        return false;
     }
-
     clearError(field);
     return true;
 }
 
-/**
- * Shows error message for a field
- */
 function showError(field, message) {
     field.classList.add('error');
-    field.style.borderColor = 'var(--color-secondary)';
-
     let errorMsg = field.nextElementSibling;
     if (!errorMsg || !errorMsg.classList.contains('error-message')) {
         errorMsg = document.createElement('span');
         errorMsg.className = 'error-message';
-        errorMsg.style.cssText = 'color: var(--color-secondary); font-size: 0.85rem; margin-top: 0.25rem; display: block;';
         field.parentNode.insertBefore(errorMsg, field.nextSibling);
     }
     errorMsg.textContent = message;
 }
 
-/**
- * Clears error message for a field
- */
 function clearError(field) {
     field.classList.remove('error');
-    field.style.borderColor = '';
-
     const errorMsg = field.nextElementSibling;
     if (errorMsg && errorMsg.classList.contains('error-message')) {
         errorMsg.remove();
@@ -406,28 +450,12 @@ function clearError(field) {
 }
 
 /* ========================================
-   KEYBOARD NAVIGATION
+   CONFIG LOADER & KEYBOARD ESCAPE
    ======================================== */
 
-/**
- * Enhances keyboard navigation for accessibility
- */
-function initKeyboardNavigation() {
-    // Escape key closes mobile menu
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && menuOpen) {
-            closeMenu();
-        }
-    });
-}
-
-/**
- * Loads configuration details from CONFIG object into the DOM
- */
 function loadConfigDetails() {
     if (typeof CONFIG === 'undefined') return;
 
-    // Update Contact Details
     const contactEmail = document.getElementById('contact-email');
     const contactPhone = document.getElementById('contact-phone');
     const contactLocation = document.getElementById('contact-location');
@@ -444,22 +472,6 @@ function loadConfigDetails() {
         contactLocation.textContent = CONFIG.CONTACT.LOCATION;
     }
 
-    // Update Footer Details
-    const footerEmail = document.getElementById('footer-email');
-    const footerPhone = document.getElementById('footer-phone');
-    const footerLocation = document.getElementById('footer-location');
-
-    if (footerEmail && CONFIG.CONTACT.EMAIL) {
-        footerEmail.innerHTML = `<i class="fas fa-envelope"></i> ${CONFIG.CONTACT.EMAIL}`;
-    }
-    if (footerPhone && CONFIG.CONTACT.PHONE) {
-        footerPhone.innerHTML = `<i class="fas fa-phone"></i> ${CONFIG.CONTACT.PHONE}`;
-    }
-    if (footerLocation && CONFIG.CONTACT.LOCATION) {
-        footerLocation.innerHTML = `<i class="fas fa-map-marker-alt"></i> ${CONFIG.CONTACT.LOCATION}`;
-    }
-
-    // Update Social Links
     const socialLinkedin = document.getElementById('social-linkedin');
     const socialGithub = document.getElementById('social-github');
     const socialTwitter = document.getElementById('social-twitter');
@@ -471,41 +483,28 @@ function loadConfigDetails() {
     if (socialInstagram && CONFIG.SOCIAL.INSTAGRAM) socialInstagram.href = CONFIG.SOCIAL.INSTAGRAM;
 }
 
+function initKeyboardNavigation() {
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOpen) closeMenu();
+    });
+}
+
 /* ========================================
    INITIALIZATION
    ======================================== */
 
-/**
- * Initialize all features when DOM is ready
- */
-document.addEventListener('DOMContentLoaded', function () {
-    // Initialize all features
+document.addEventListener('DOMContentLoaded', () => {
+    initLiveClock();
+    initSplitStage();
+    initCardTilt();
+    initCopyEmail();
     initScrollAnimations();
+    initTaglineReveal();
+    initInfoModal();
     initSmoothScroll();
-    initScrollToTop();
     initNavbarScroll();
-    initLazyLoading();
     initFormValidation();
     initKeyboardNavigation();
-
-    // Load configuration details
     loadConfigDetails();
-
-    // Set initial active nav item
     updateActiveNavigation();
-
-    console.log('Portfolio initialized successfully! 🚀');
-});
-
-/* ========================================
-   PERFORMANCE MONITORING (Optional)
-   ======================================== */
-
-// Log page load performance
-window.addEventListener('load', () => {
-    if ('performance' in window) {
-        const perfData = window.performance.timing;
-        const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
-        console.log(`Page loaded in ${pageLoadTime}ms`);
-    }
 });

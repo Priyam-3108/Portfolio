@@ -3,622 +3,586 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Priyam Mansuriya - Full Stack Developer & Problem Solver. Portfolio showcasing web development projects, skills in React, Laravel, Python, and cloud computing.">
+        content="Priyam Mansuriya, Full stack developer at Crest Infosystems. Building production APIs, AI integrations, and web applications in Laravel, FastAPI, React, and Next.js.">
     <meta name="keywords"
-        content="Full Stack Developer, Web Developer, Portfolio, React, Laravel, Python, Cloud Computing, Priyam Mansuriya">
+        content="Full Stack Developer, Web Developer, Portfolio, React, Laravel, Python, FastAPI, Cloud Computing, Priyam Mansuriya">
     <meta name="author" content="Priyam Mansuriya">
 
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Priyam Mansuriya - Full Stack Developer Portfolio">
+    <meta property="og:title" content="Priyam Mansuriya | Full stack &amp; AI systems engineer">
     <meta property="og:description"
-        content="Full Stack Developer specializing in web development, problem solving, and cloud computing">
+        content="Full stack developer specializing in production backend systems, AI pipelines, and interactive web applications.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="image/transparent.png">
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <link rel="stylesheet" href="style.css">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
-        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Priyam Mansuriya - Full Stack Developer Portfolio</title>
+    <title>Priyam Mansuriya | Full stack &amp; AI systems engineer</title>
 </head>
 
 <body>
-    <!-- Navigation Header -->
-    <header>
-        <nav id="navbar" role="navigation" aria-label="Main navigation">
-            <div class="logo" aria-label="Portfolio Logo">
-                Priyam<span class="dot">.</span>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- Minimal Editorial Top Bar -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand-group">
+                <a href="#home" class="brand-identity">
+                    <img src="image/transparent.png" alt="Priyam Mansuriya" class="brand-avatar" width="28" height="28">
+                    <span class="brand-name">Priyam Mansuriya</span>
+                </a>
+                <span id="live-clock" class="brand-clock mono">Bhavnagar · IST</span>
             </div>
-            <ul id="navitems" class="navitems">
-                <li><a href="#home" onclick="closeMenu()">Home</a></li>
-                <li><a href="#work" onclick="closeMenu()">Work</a></li>
-                <li><a href="#skill" onclick="closeMenu()">Skills</a></li>
-                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-            </ul>
+
+            <nav aria-label="Main navigation">
+                <ul id="navitems" class="navitems">
+                    <li><a href="#home" class="active">Overview</a></li>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#skill">Capabilities</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a href="200430116028.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume">
+                <span>Resume</span>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
             <button class="nev-menu" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
-                <i class="fa fa-bars"></i>
+                <span class="menu-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
             </button>
-        </nav>
+        </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Full-Height Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+        <ul class="mobile-drawer-links">
+            <li><a href="#home" onclick="closeMenu()">Overview</a></li>
+            <li><a href="#work" onclick="closeMenu()">Selected work</a></li>
+            <li><a href="#skill" onclick="closeMenu()">Capabilities</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            <li><a href="200430116028.pdf" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Resume</a>
+            </li>
+        </ul>
+    </div>
+
     <main id="main-content">
-        <!-- Hero Section -->
-        <section id="home" aria-label="Hero section">
-            <div class="home">
-                <div class="intro0">
-                    <h1 class="intro-h1">I'm <span class="multiText">learner</span></h1>
-                    <h2 class="intro-name">Priyam <span>Mansuriya</span></h2>
-                    <p class="intro-p">
-                        Full Stack Developer at Crest Infosystems Pvt. Ltd. and a 4th year IT engineering
-                        student at SSGEC Bhavnagar. I solve competitive problems, ship web apps end to end,
-                        and I'm a quick learner who picks up whatever a project needs.
+        <!-- 3D Kinetic Hero -->
+        <section id="home" class="hero-section" aria-label="Hero section">
+            <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+
+            <div class="container hero-main">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow mono">Full stack &amp; AI systems engineer</p>
+                    <h1 class="hero-title">
+                        Engineering reliable systems from API to interface.
+                    </h1>
+                    <p class="hero-subtitle">
+                        I am Priyam Mansuriya, a developer at Crest Infosystems Pvt. Ltd. and a 4th year IT engineering
+                        student at SSGEC Bhavnagar. I ship production backends, agentic AI workflows, and responsive web
+                        applications.
                     </p>
-                    <ul class="fact-strip" aria-label="Quick facts">
-                        <li><i class="fas fa-graduation-cap" aria-hidden="true"></i> SSGEC Bhavnagar, IT Engineering</li>
-                        <li><i class="fas fa-code-branch" aria-hidden="true"></i> Freelance web development</li>
-                        <li><i class="fas fa-person-hiking" aria-hidden="true"></i> Cricket, volleyball, photography</li>
-                    </ul>
-                    <div class="btns">
-                        <a href="200430116028.pdf" target="_blank" rel="noopener noreferrer"
-                            aria-label="Download Resume">
-                            <i class="fas fa-download"></i> Resume
+                    <div class="hero-actions">
+                        <a href="#work" class="btn-primary">
+                            <span>Explore selected work</span>
+                            <i class="ph ph-arrow-down" aria-hidden="true"></i>
                         </a>
-                        <a href="#contact" aria-label="Contact me">
-                            <i class="fas fa-envelope"></i> Get In Touch
+                        <a href="#contact" class="btn-ghost">
+                            <span>Get in touch</span>
                         </a>
                     </div>
                 </div>
-                <div class="intro1">
-                    <div class="imgbox">
-                        <figure class="person" aria-label="Profile picture">
-                            <div>
-                                <img src="image/transparent.png" alt="Priyam Mansuriya - Full Stack Developer"
-                                    loading="lazy">
-                            </div>
-                        </figure>
+            </div>
+
+            <!-- Editorial Metadata Strip -->
+            <div class="container">
+                <div class="hero-meta-strip">
+                    <div>
+                        <div class="meta-cell-label mono">Current role</div>
+                        <div class="meta-cell-value">Crest Infosystems Pvt. Ltd.</div>
+                    </div>
+                    <div>
+                        <div class="meta-cell-label mono">Education</div>
+                        <div class="meta-cell-value">B.E. IT Engineering, SSGEC</div>
+                    </div>
+                    <div>
+                        <div class="meta-cell-label mono">Primary stack</div>
+                        <div class="meta-cell-value">Laravel · FastAPI · Next.js</div>
+                    </div>
+                    <div>
+                        <div class="meta-cell-label mono">Focus</div>
+                        <div class="meta-cell-value">Multi tenant SaaS &amp; AI agents</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <hr class="section-divider" aria-hidden="true">
-
-        <!-- Work Section -->
-        <section id="work" aria-labelledby="work-heading">
-            <div class="projects-container">
-                <div class="work-h1">
-                    <h2 id="work-heading"><span>.</span><span>.</span>Selected Work</h2>
-                    <p class="projects-subtitle">Case studies from recent projects</p>
-                    <p class="work-note"><i class="fas fa-lock" aria-hidden="true"></i>Projects built for Crest
-                        Infosystems clients are shown without live links or source access due to client
-                        confidentiality — happy to walk through the architecture in an interview.</p>
+        <!-- Selected Work: Interactive Split Stage -->
+        <section id="work" class="section-block" aria-labelledby="work-heading">
+            <div class="container">
+                <div class="section-header-row reveal-target">
+                    <div>
+                        <span class="section-label mono">01 — Selected work</span>
+                        <h2 id="work-heading" class="section-heading">Production case studies</h2>
+                    </div>
+                    <p class="section-sub">
+                        Client engagements at Crest Infosystems are summarized without live links or proprietary code
+                        due to confidentiality. Select any case study to inspect its system flow.
+                    </p>
                 </div>
 
-                <div class="all-projects">
-                    <!-- RideForti -->
-                    <article class="project-card">
-                        <div class="project-content">
-                            <div class="project-header">
-                                <span class="project-category">Ride-Sharing Platform</span>
-                                <span class="project-status">Confidential — Crest Infosystems</span>
+                <div class="split-stage">
+                    <!-- Left: Numbered Case Study List -->
+                    <div class="case-list" role="tablist" aria-label="Case studies">
+                        <button type="button" class="case-item active" data-case="rideforti" role="tab"
+                            aria-selected="true">
+                            <div class="case-item-top">
+                                <span class="case-num mono">01 — Ride sharing</span>
+                                <span class="case-role mono">Backend API &amp; Admin</span>
                             </div>
-                            <h3 class="project-title">RideForti — Ride-Sharing + Security Booking</h3>
-                            <span class="project-role">Backend API + Admin Panel · mobile app (Flutter) built
-                                by another team</span>
-                            <dl class="case-study">
-                                <div>
-                                    <dt>Problem</dt>
-                                    <dd>A ride can require a driver plus guards/escorts, with dynamic pricing
-                                        and payouts split across everyone involved.</dd>
-                                </div>
-                                <div>
-                                    <dt>Approach</dt>
-                                    <dd>Laravel REST API + admin panel: Stripe Connect split payouts, Gemini
-                                        AI OCR for document extraction, and a cancellation-preview-before-execute
-                                        flow.</dd>
-                                </div>
-                                <div>
-                                    <dt>Result</dt>
-                                    <dd>Balance-aware payout retries, per-role OTP ride auth, and Firestore
-                                        mirroring MySQL for near-real-time state.</dd>
-                                </div>
-                            </dl>
-                            <div class="project-tech">
-                                <span class="tech-badge">Laravel 10</span>
-                                <span class="tech-badge">Stripe Connect</span>
-                                <span class="tech-badge">Google Gemini API</span>
-                                <span class="tech-badge">Firestore</span>
-                                <span class="tech-badge">MySQL</span>
+                            <h3 class="case-title">RideForti</h3>
+                            <p class="case-summary">
+                                Multi party booking engine supporting drivers and security escorts with Stripe Connect
+                                split payouts, Gemini AI document OCR, and Firestore state mirroring.
+                            </p>
+                            <div class="case-tags mono">
+                                <span class="case-tag">Laravel 10</span>
+                                <span class="case-tag">Stripe Connect</span>
+                                <span class="case-tag">Gemini API</span>
+                                <span class="case-tag">Firestore</span>
                             </div>
-                        </div>
-                    </article>
+                        </button>
 
-                    <!-- LivestockPro -->
-                    <article class="project-card">
-                        <div class="project-content">
-                            <div class="project-header">
-                                <span class="project-category">Multi-Tenant SaaS</span>
-                                <span class="project-status">Confidential — Crest Infosystems</span>
+                        <button type="button" class="case-item" data-case="livestockpro" role="tab"
+                            aria-selected="false">
+                            <div class="case-item-top">
+                                <span class="case-num mono">02 — Multi tenant SaaS</span>
+                                <span class="case-role mono">Full stack</span>
                             </div>
-                            <h3 class="project-title">LivestockPro — Farm Management SaaS + AI Agent</h3>
-                            <span class="project-role">Full Stack Developer</span>
-                            <dl class="case-study">
-                                <div>
-                                    <dt>Problem</dt>
-                                    <dd>Paper/spreadsheet herd record-keeping doesn't scale — farmers need
-                                        structured records, automated valuation, and answers without SQL.</dd>
-                                </div>
-                                <div>
-                                    <dt>Approach</dt>
-                                    <dd>Laravel monolith (286 migrations) plus a nightly AI valuation pipeline,
-                                        and a separate FastAPI service — the LivestockPro AI Agent — giving
-                                        natural-language database access via the OpenAI Agents SDK.</dd>
-                                </div>
-                                <div>
-                                    <dt>Result</dt>
-                                    <dd>Tenant isolation enforced at the query layer, plus hallucination-safe
-                                        ID-indirection on every AI-estimated price.</dd>
-                                </div>
-                            </dl>
-                            <div class="project-tech">
-                                <span class="tech-badge">Laravel 7</span>
-                                <span class="tech-badge">Python / FastAPI</span>
-                                <span class="tech-badge">OpenAI Agents SDK</span>
-                                <span class="tech-badge">MySQL</span>
-                                <span class="tech-badge">Stripe</span>
+                            <h3 class="case-title">LivestockPro</h3>
+                            <p class="case-summary">
+                                Herd management monolith (286 migrations) paired with a nightly AI valuation pipeline
+                                and a FastAPI natural language SQL agent with hallucination safe ID indirection.
+                            </p>
+                            <div class="case-tags mono">
+                                <span class="case-tag">Laravel 7</span>
+                                <span class="case-tag">FastAPI</span>
+                                <span class="case-tag">OpenAI SDK</span>
+                                <span class="case-tag">MySQL</span>
                             </div>
-                        </div>
-                    </article>
+                        </button>
 
-                    <!-- MerchDominator -->
-                    <article class="project-card">
-                        <div class="project-content">
-                            <div class="project-header">
-                                <span class="project-category">Research SaaS</span>
-                                <span class="project-status">Confidential — Crest Infosystems</span>
+                        <button type="button" class="case-item" data-case="merchdominator" role="tab"
+                            aria-selected="false">
+                            <div class="case-item-top">
+                                <span class="case-num mono">03 — Research SaaS</span>
+                                <span class="case-role mono">Full stack</span>
                             </div>
-                            <h3 class="project-title">MerchDominator — Print-on-Demand Research SaaS</h3>
-                            <span class="project-role">Full Stack Developer</span>
-                            <dl class="case-study">
-                                <div>
-                                    <dt>Problem</dt>
-                                    <dd>POD sellers need niche research, trademark-conflict checking, and AI
-                                        listing generation in one place.</dd>
+                            <h3 class="case-title">MerchDominator</h3>
+                            <p class="case-summary">
+                                Print on demand intelligence platform routing queries across MySQL, MongoDB, and
+                                Elasticsearch, with isolated scraping microservices and credit gated AI listings.
+                            </p>
+                            <div class="case-tags mono">
+                                <span class="case-tag">Laravel 8</span>
+                                <span class="case-tag">MySQL</span>
+                                <span class="case-tag">MongoDB</span>
+                                <span class="case-tag">Elasticsearch</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Right: Sticky 3D Interactive Stage -->
+                    <div class="stage-sticky">
+                        <div id="stage-window" class="stage-window" data-tilt>
+                            <div class="stage-chrome mono">
+                                <div class="stage-dots" aria-hidden="true">
+                                    <span></span><span></span><span></span>
                                 </div>
+                                <span id="stage-filename">rideforti.architecture.json</span>
+                                <span id="stage-badge" style="color: var(--accent-teal);">Production</span>
+                            </div>
+                            <div class="stage-body">
                                 <div>
-                                    <dt>Approach</dt>
-                                    <dd>Laravel monolith spanning three databases by access pattern (MySQL,
-                                        MongoDB, Elasticsearch), with Amazon scraping isolated into its own
-                                        microservice.</dd>
+                                    <h4 id="stage-title" class="case-title" style="font-size: 1.25rem;">RideForti System
+                                        Flow</h4>
+                                    <p id="stage-subtitle" class="case-summary" style="margin-top: 4px;">
+                                        Balance aware payout retries, per role OTP verification, and cancellation
+                                        previews.
+                                    </p>
                                 </div>
-                                <div>
-                                    <dt>Result</dt>
-                                    <dd>A working trademark ingestion → Elasticsearch pipeline, and
-                                        credit-gated AI features with free-tier cost control.</dd>
+
+                                <div id="stage-flow" class="stage-flow mono">
+                                    <!-- Populated by data.js -->
                                 </div>
-                            </dl>
-                            <div class="project-tech">
-                                <span class="tech-badge">Laravel 8</span>
-                                <span class="tech-badge">MySQL</span>
-                                <span class="tech-badge">MongoDB</span>
-                                <span class="tech-badge">Elasticsearch</span>
-                                <span class="tech-badge">Redis</span>
+
+                                <dl id="stage-metrics" class="stage-metrics">
+                                    <!-- Populated by data.js -->
+                                </dl>
                             </div>
                         </div>
-                    </article>
+                    </div>
                 </div>
 
-                <!-- Compact project list -->
-                <div class="projects-compact">
-                    <article class="skill-category">
-                        <div class="category-header">
-                            <i class="fas fa-prescription-bottle-medical" aria-hidden="true"></i>
-                            <h3>Margie</h3>
-                        </div>
-                        <span class="compact-meta">Backend API + AWS Lambda · Confidential</span>
-                        <p class="skill-category-desc">Pharmacy benefits / prior-authorization platform —
-                            real-time drug pricing integration and a dynamic PA form-builder pipeline.</p>
-                        <div class="compact-tech">
-                            <span class="tech-badge">Laravel</span>
-                            <span class="tech-badge">MySQL</span>
-                            <span class="tech-badge">AWS Lambda</span>
-                        </div>
-                    </article>
-
-                    <article class="skill-category">
-                        <div class="category-header">
-                            <i class="fas fa-wallet" aria-hidden="true"></i>
-                            <h3>Expense Tracker</h3>
-                        </div>
-                        <span class="compact-meta">Full Stack + Mobile App · Personal project</span>
-                        <p class="skill-category-desc">Solo-built expense tracker: React web, a React
-                            Native/Expo mobile app with offline-first sync, and a Node/MongoDB API.</p>
-                        <div class="compact-tech">
-                            <span class="tech-badge">React</span>
-                            <span class="tech-badge">React Native</span>
-                            <span class="tech-badge">Node.js</span>
-                        </div>
-                        <div class="project-footer">
-                            <a href="http://expense.priyamtech.in/" class="project-link" target="_blank"
-                                rel="noopener noreferrer">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="skill-category">
-                        <div class="category-header">
-                            <i class="fas fa-industry" aria-hidden="true"></i>
-                            <h3>Bigwin Buildsys</h3>
-                        </div>
-                        <span class="compact-meta">Frontend · Freelance</span>
-                        <p class="skill-category-desc">5-page marketing site for a solar/steel manufacturer —
-                            static HTML/CSS/JS with Web3Forms lead capture.</p>
-                        <div class="compact-tech">
-                            <span class="tech-badge">HTML5</span>
-                            <span class="tech-badge">CSS3</span>
-                            <span class="tech-badge">JavaScript</span>
-                        </div>
-                        <div class="project-footer">
-                            <a href="https://priyam-3108.github.io/Bigwin/" class="project-link" target="_blank"
-                                rel="noopener noreferrer">
-                                <i class="fas fa-external-link-alt"></i> Live Site
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="skill-category">
-                        <div class="category-header">
-                            <i class="fas fa-warehouse" aria-hidden="true"></i>
-                            <h3>SPANO Industry</h3>
-                        </div>
-                        <span class="compact-meta">Frontend · Freelance</span>
-                        <p class="skill-category-desc">Marketing/catalog site for a racking manufacturer —
-                            Next.js, statically exported, with a hand-built 3D product carousel.</p>
-                        <div class="compact-tech">
-                            <span class="tech-badge">Next.js</span>
-                            <span class="tech-badge">TypeScript</span>
-                            <span class="tech-badge">Tailwind CSS</span>
-                        </div>
-                        <div class="project-footer">
-                            <a href="https://priyam-3108.github.io/Spano-Industry/" class="project-link"
-                                target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-external-link-alt"></i> Live Site
-                            </a>
-                        </div>
-                    </article>
+                <!-- Clean Archive Table -->
+                <div class="archive-wrap reveal-target">
+                    <h3 class="archive-title mono">Additional &amp; freelance work</h3>
+                    <table class="archive-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Scope</th>
+                                <th>Stack</th>
+                                <th>Link</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="archive-row">
+                                <td>
+                                    <div class="archive-name">Margie</div>
+                                    <div class="archive-desc">Pharmacy benefits and prior authorization platform with
+                                        real time drug pricing and dynamic form builder pipelines.</div>
+                                </td>
+                                <td class="mono" style="color: var(--text-muted); font-size: 12px;">Backend &amp; Lambda
+                                </td>
+                                <td class="mono" style="color: var(--text-secondary); font-size: 12px;">Laravel · MySQL
+                                    · AWS Lambda</td>
+                                <td class="mono" style="color: var(--text-muted); font-size: 12px;">Confidential</td>
+                            </tr>
+                            <tr class="archive-row">
+                                <td>
+                                    <div class="archive-name">Expense Tracker</div>
+                                    <div class="archive-desc">Solo built web and React Native Expo mobile app with
+                                        offline first sync and Node API.</div>
+                                </td>
+                                <td class="mono" style="color: var(--text-muted); font-size: 12px;">Full stack &amp;
+                                    Mobile</td>
+                                <td class="mono" style="color: var(--text-secondary); font-size: 12px;">React · React
+                                    Native · Node.js</td>
+                                <td>
+                                    <a href="http://expense.priyamtech.in/" class="archive-link" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <span>Live demo</span>
+                                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="archive-row">
+                                <td>
+                                    <div class="archive-name">SPANO Industry</div>
+                                    <div class="archive-desc">Marketing and product catalog site for an industrial
+                                        racking manufacturer with a custom 3D carousel.</div>
+                                </td>
+                                <td class="mono" style="color: var(--text-muted); font-size: 12px;">Frontend freelance
+                                </td>
+                                <td class="mono" style="color: var(--text-secondary); font-size: 12px;">Next.js ·
+                                    TypeScript · Tailwind</td>
+                                <td>
+                                    <a href="https://priyam-3108.github.io/Spano-Industry/" class="archive-link"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <span>Live site</span>
+                                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="archive-row">
+                                <td>
+                                    <div class="archive-name">Bigwin Buildsys</div>
+                                    <div class="archive-desc">Five page marketing site for a solar and steel
+                                        manufacturer with Web3Forms lead capture.</div>
+                                </td>
+                                <td class="mono" style="color: var(--text-muted); font-size: 12px;">Frontend freelance
+                                </td>
+                                <td class="mono" style="color: var(--text-secondary); font-size: 12px;">HTML5 · CSS3 ·
+                                    JavaScript</td>
+                                <td>
+                                    <a href="https://priyam-3108.github.io/Bigwin/" class="archive-link" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <span>Live site</span>
+                                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
-        <hr class="section-divider" aria-hidden="true">
+        <!-- Mandatory Tagline Reveal Section (B11) -->
+        <section id="tagline" class="tagline-section" aria-label="Engineering philosophy">
+            <div class="container">
+                <p id="tagline-statement" class="tagline-statement">
+                    Clean architecture under the hood, calm precision on the surface, built to hold up in production.
+                </p>
+            </div>
+        </section>
 
-        <!-- Skills Section -->
-        <section id="skill" aria-labelledby="skills-heading">
-            <div class="skills-container">
-                <div class="skills-h1">
-                    <h2 id="skills-heading"><span>.</span><span>.</span>Skills & Expertise</h2>
-                    <p class="skills-subtitle">Technologies and tools I work with</p>
+        <!-- Capabilities Index -->
+        <section id="skill" class="section-block" aria-labelledby="skills-heading">
+            <div class="container">
+                <div class="section-header-row reveal-target">
+                    <div>
+                        <span class="section-label mono">02 — Capabilities</span>
+                        <h2 id="skills-heading" class="section-heading">Engineering stack</h2>
+                    </div>
+                    <p class="section-sub">
+                        Focused on resilient backend architecture, safe AI tool execution, and responsive web
+                        interfaces.
+                    </p>
                 </div>
 
-                <div class="marquee" role="list" aria-label="Technologies I work with">
-                    <div class="marquee-track">
-                        <span class="marquee-item" role="listitem"><i class="fa-brands fa-laravel"></i> Laravel</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-brands fa-php"></i> PHP</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-brands fa-python"></i> Python</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-solid fa-bolt"></i> FastAPI</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-solid fa-robot"></i> OpenAI API</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-brands fa-react"></i> React</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-solid fa-mobile-screen"></i> React Native</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-brands fa-node-js"></i> Node.js</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-solid fa-layer-group"></i> Next.js</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-solid fa-database"></i> MySQL</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-solid fa-leaf"></i> MongoDB</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-brands fa-aws"></i> AWS Lambda</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-brands fa-stripe"></i> Stripe</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-solid fa-magnifying-glass"></i> Elasticsearch</span>
-                        <span class="marquee-item" role="listitem"><i class="fa-brands fa-git-alt"></i> Git</span>
-                        <!-- duplicated for a seamless loop -->
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-brands fa-laravel"></i> Laravel</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-brands fa-php"></i> PHP</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-brands fa-python"></i> Python</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-bolt"></i> FastAPI</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-robot"></i> OpenAI API</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-brands fa-react"></i> React</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-mobile-screen"></i> React Native</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-brands fa-node-js"></i> Node.js</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-layer-group"></i> Next.js</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-database"></i> MySQL</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-leaf"></i> MongoDB</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-brands fa-aws"></i> AWS Lambda</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-brands fa-stripe"></i> Stripe</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i> Elasticsearch</span>
-                        <span class="marquee-item" aria-hidden="true"><i class="fa-brands fa-git-alt"></i> Git</span>
-                    </div>
-                </div>
-
-                <!-- Additional Skills -->
-                <div class="additional-skills">
-                    <div class="skill-category">
-                        <div class="category-header">
-                            <i class="fas fa-server"></i>
-                            <h3>Backend & AI Integration</h3>
+                <div class="cap-list">
+                    <div class="cap-row reveal-target">
+                        <div class="cap-title">
+                            <span class="cap-num mono">01</span>
+                            <span>Backend &amp; AI integration</span>
                         </div>
-                        <p class="skill-category-desc">
-                            Laravel and FastAPI APIs in production, with real OpenAI/Gemini integrations —
-                            agentic query tools, AI-assisted pricing, document OCR, and prompt-injection
-                            guardrails.
-                        </p>
+                        <div class="cap-body">
+                            <p class="cap-desc">
+                                Production Laravel and FastAPI services paired with OpenAI Agents SDK and Gemini APIs
+                                for document OCR, structured query generation, and prompt injection guardrails.
+                            </p>
+                            <div class="case-tags mono">
+                                <span class="case-tag">Laravel</span>
+                                <span class="case-tag">PHP</span>
+                                <span class="case-tag">Python</span>
+                                <span class="case-tag">FastAPI</span>
+                                <span class="case-tag">OpenAI SDK</span>
+                                <span class="case-tag">Gemini API</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="skill-category">
-                        <div class="category-header">
-                            <i class="fas fa-database"></i>
-                            <h3>Data & Payments</h3>
+                    <div class="cap-row reveal-target">
+                        <div class="cap-title">
+                            <span class="cap-num mono">02</span>
+                            <span>Polyglot data &amp; payments</span>
                         </div>
-                        <p class="skill-category-desc">
-                            MySQL, MongoDB, and Elasticsearch chosen per access pattern; Stripe Connect for
-                            split payouts and subscription billing.
-                        </p>
+                        <div class="cap-body">
+                            <p class="cap-desc">
+                                Choosing MySQL, MongoDB, Elasticsearch, or Redis by access pattern, alongside Stripe
+                                Connect split payouts, webhook idempotency, and credit gated billing.
+                            </p>
+                            <div class="case-tags mono">
+                                <span class="case-tag">MySQL</span>
+                                <span class="case-tag">MongoDB</span>
+                                <span class="case-tag">Elasticsearch</span>
+                                <span class="case-tag">Redis</span>
+                                <span class="case-tag">Firestore</span>
+                                <span class="case-tag">Stripe Connect</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="skill-category">
-                        <div class="category-header">
-                            <i class="fas fa-cloud"></i>
-                            <h3>Cloud & DevOps</h3>
+                    <div class="cap-row reveal-target">
+                        <div class="cap-title">
+                            <span class="cap-num mono">03</span>
+                            <span>Cloud &amp; interface craft</span>
                         </div>
-                        <p class="skill-category-desc">
-                            AWS (Lambda, S3), GCP-certified, Redis-backed queues and caching, CI/CD pipelines
-                            for static and server-rendered deployments.
-                        </p>
+                        <div class="cap-body">
+                            <p class="cap-desc">
+                                AWS Lambda and S3 automation, React, React Native, and Next.js frontends engineered with
+                                clean state management and accessible motion.
+                            </p>
+                            <div class="case-tags mono">
+                                <span class="case-tag">React</span>
+                                <span class="case-tag">React Native</span>
+                                <span class="case-tag">Next.js</span>
+                                <span class="case-tag">TypeScript</span>
+                                <span class="case-tag">AWS Lambda</span>
+                                <span class="case-tag">Git</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-
-        <hr class="section-divider" aria-hidden="true">
 
         <!-- Contact Section -->
-        <section id="contact" aria-labelledby="contact-heading">
-            <div class="contact-container">
-                <div class="contact-header">
-                    <h2 id="contact-heading"><span>.</span><span>.</span>Get In Touch</h2>
-                    <p class="contact-subtitle">Let's work together on your next project</p>
+        <section id="contact" class="section-block" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="section-header-row reveal-target">
+                    <div>
+                        <span class="section-label mono">03 — Contact</span>
+                        <h2 id="contact-heading" class="section-heading">Start a conversation</h2>
+                    </div>
+                    <p class="section-sub">
+                        Available for full stack engineering roles, backend architecture consulting, and select
+                        freelance builds.
+                    </p>
                 </div>
 
-                <!-- Contact Info Cards - Horizontal -->
-                <div class="contact-info-grid">
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <i class="fas fa-envelope"></i>
+                <div class="contact-grid">
+                    <div class="contact-direct reveal-target">
+                        <div>
+                            <div class="meta-cell-label mono">Direct email</div>
+                            <div class="copy-email-box">
+                                <a href="mailto:example@gmail.com" id="contact-email" class="mono"
+                                    style="font-size: 13px;">example@gmail.com</a>
+                                <button type="button" id="copy-email-btn" class="copy-btn mono">Copy</button>
+                            </div>
                         </div>
-                        <div class="contact-card-content">
-                            <h3>Email</h3>
-                            <a href="mailto:example@gmail.com" id="contact-email">example@gmail.com</a>
+
+                        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+                            <div>
+                                <div class="meta-cell-label mono">Phone</div>
+                                <a href="tel:+910123456789" id="contact-phone" class="meta-cell-value">+91
+                                    0123456789</a>
+                            </div>
+                            <div>
+                                <div class="meta-cell-label mono">Location</div>
+                                <p id="contact-location" class="meta-cell-value">Bhavnagar, Gujarat</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="meta-cell-label mono" style="margin-bottom: 10px;">Profiles</div>
+                            <div class="direct-links">
+                                <a href="https://www.linkedin.com/in/dhaval-asodariya-b6a514232" target="_blank"
+                                    rel="noopener noreferrer" class="social-link" id="social-linkedin">
+                                    <span>LinkedIn</span>
+                                    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                                    class="social-link" id="social-github">
+                                    <span>GitHub</span>
+                                    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                                    class="social-link" id="social-twitter">
+                                    <span>X / Twitter</span>
+                                    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                                    class="social-link" id="social-instagram">
+                                    <span>Instagram</span>
+                                    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-card-content">
-                            <h3>Phone</h3>
-                            <a href="tel:+910123456789" id="contact-phone">+91 0123456789</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-card-content">
-                            <h3>Location</h3>
-                            <p id="contact-location">Bhavnagar, Gujarat</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Form -->
-                <div class="contact-form-wrapper">
-                    <div class="contact-form-section">
-                        <h3 class="form-title">Send Me a Message</h3>
-                        <form name="submit-to-google-sheet" id="form" aria-label="Contact form">
+                    <div class="contact-form-panel reveal-target">
+                        <form name="submit-to-google-sheet" id="form" aria-label="Contact form" novalidate>
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label for="name" class="visually-hidden">Your Name</label>
-                                    <input type="text" id="name" name="Name" placeholder="Your Name" required
+                                    <label for="name">Your name</label>
+                                    <input type="text" id="name" name="Name" placeholder="Priyam Mansuriya" required
                                         aria-required="true">
                                 </div>
-
                                 <div class="form-group">
-                                    <label for="email" class="visually-hidden">Your Email</label>
-                                    <input type="email" id="email" name="E-mail" placeholder="Your Email" required
+                                    <label for="email">Your email</label>
+                                    <input type="email" id="email" name="E-mail" placeholder="you@company.com" required
                                         aria-required="true">
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label for="message" class="visually-hidden">Your Message</label>
-                                <textarea id="message" name="Message" rows="5" placeholder="Your Message" required
+                                <label for="message">Project or role details</label>
+                                <textarea id="message" name="Message" rows="5"
+                                    placeholder="Share context, timeline, or architecture goals" required
                                     aria-required="true"></textarea>
                             </div>
 
-                            <button type="submit" id="button" class="submit-btn">
-                                <i class="fas fa-paper-plane"></i>
-                                <span>Send Message</span>
+                            <button type="submit" id="button" class="btn-primary">
+                                <span>Send message</span>
+                                <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>
                             </button>
+                            <span id="msg" class="form-status" role="status" aria-live="polite"></span>
                         </form>
-                        <span id="msg" role="status" aria-live="polite"></span>
-                    </div>
-
-                    <!-- Social Media - Moved to side -->
-                    <div class="social-media-section">
-                        <h3>Connect With Me</h3>
-                        <div class="social-links">
-                            <a href="https://www.linkedin.com/in/dhaval-asodariya-b6a514232" target="_blank"
-                                rel="noopener noreferrer" aria-label="LinkedIn" class="social-link linkedin"
-                                id="social-linkedin">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                                class="social-link github" id="social-github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"
-                                class="social-link twitter" id="social-twitter">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-                                aria-label="Instagram" class="social-link instagram" id="social-instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Minimal Footer -->
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3 class="footer-logo">Priyam<span>.</span></h3>
-                <p class="footer-description">
-                    Full Stack Developer passionate about creating amazing web experiences.
-                </p>
+        <div class="container footer-inner">
+            <p class="mono">&copy; 2026 Priyam Mansuriya</p>
+            <div class="footer-legal">
+                <button type="button" data-legal="privacy">Privacy policy</button>
+                <button type="button" data-legal="terms">Terms of use</button>
             </div>
-
-            <div class="footer-section">
-                <h4>Quick Links</h4>
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#work">Work</a></li>
-                    <li><a href="#skill">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h4>Services</h4>
-                <ul class="footer-links">
-                    <li><a href="#">Web Development</a></li>
-                    <li><a href="#">UI/UX Design</a></li>
-                    <li><a href="#">Cloud Solutions</a></li>
-                    <li><a href="#">Consulting</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h4>Get In Touch</h4>
-                <ul class="footer-contact">
-                    <li id="footer-email"><i class="fas fa-envelope"></i> example@gmail.com</li>
-                    <li id="footer-phone"><i class="fas fa-phone"></i> +91 0123456789</li>
-                    <li id="footer-location"><i class="fas fa-map-marker-alt"></i> Bhavnagar, Gujarat</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2024 Priyam Mansuriya. All rights reserved.</p>
-            <p>Made with <i class="fas fa-heart"></i> using HTML, CSS & JavaScript</p>
         </div>
     </footer>
+
+    <!-- Legal Modal -->
+    <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        aria-hidden="true">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 id="modal-title" style="font-size: 1.125rem; font-weight: 600;">Notice</h3>
+                <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+                    <i class="ph ph-x" aria-hidden="true"></i>
+                </button>
+            </div>
+            <p id="modal-subtitle" style="font-size: 13px; color: var(--text-muted);"></p>
+            <div id="modal-body" style="font-size: 14px; line-height: 22px; color: var(--text-secondary);"></div>
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="config.js"></script>
     <script src="data.js"></script>
-    <script src="https://kit.fontawesome.com/58a810656e.js" crossorigin="anonymous"></script>
-
-    <!-- Custom Word Rotation Animation -->
-    <script>
-        // Words to rotate through (typewriter effect)
-        const words = ["Learner", "Designer", "Coder", "Video Editor", "Problem Solver", "Photographer", "Engineer"];
-        const multiTextElement = document.querySelector('.multiText');
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        let wordIndex = 0;
-        let charIndex = 0;
-        let deleting = false;
-
-        function typeWord() {
-            const word = words[wordIndex];
-
-            if (!deleting) {
-                charIndex++;
-                multiTextElement.textContent = word.slice(0, charIndex);
-                if (charIndex === word.length) {
-                    deleting = true;
-                    setTimeout(typeWord, 1400);
-                    return;
-                }
-                setTimeout(typeWord, 90);
-            } else {
-                charIndex--;
-                multiTextElement.textContent = word.slice(0, charIndex);
-                if (charIndex === 0) {
-                    deleting = false;
-                    wordIndex = (wordIndex + 1) % words.length;
-                    setTimeout(typeWord, 300);
-                    return;
-                }
-                setTimeout(typeWord, 45);
-            }
-        }
-
-        if (reduceMotion) {
-            multiTextElement.textContent = words[0];
-        } else {
-            typeWord();
-        }
-    </script>
+    <script type="module" src="scene3d.js"></script>
 
     <!-- EmailJS Integration -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
         if (typeof CONFIG !== 'undefined' && CONFIG.EMAILJS && CONFIG.EMAILJS.PUBLIC_KEY) {
             emailjs.init(CONFIG.EMAILJS.PUBLIC_KEY);
-        } else {
-            console.warn('EmailJS Public Key not found in config.js');
         }
-    </script>
-    <script>
-        const btn = document.getElementById('button');
 
-        document.getElementById('form')
-            .addEventListener('submit', function (event) {
+        const submitBtn = document.getElementById('button');
+        const contactForm = document.getElementById('form');
+        const statusMsg = document.getElementById('msg');
+
+        if (contactForm && submitBtn && statusMsg) {
+            contactForm.addEventListener('submit', function (event) {
                 event.preventDefault();
 
-                btn.value = 'Sending...';
-                btn.textContent = 'Sending...';
+                const fields = contactForm.querySelectorAll('input, textarea');
+                let allValid = true;
+                fields.forEach((field) => {
+                    if (typeof validateField === 'function' && !validateField(field)) {
+                        allValid = false;
+                    }
+                });
+                if (!allValid) {
+                    statusMsg.textContent = 'Please complete the highlighted fields.';
+                    return;
+                }
 
-                const serviceID = CONFIG.EMAILJS.SERVICE_ID;
-                const templateID = CONFIG.EMAILJS.TEMPLATE_ID;
+                const labelSpan = submitBtn.querySelector('span');
+                if (labelSpan) labelSpan.textContent = 'Sending...';
+                submitBtn.disabled = true;
 
-                emailjs.sendForm(serviceID, templateID, this)
+                emailjs.sendForm(CONFIG.EMAILJS.SERVICE_ID, CONFIG.EMAILJS.TEMPLATE_ID, this)
                     .then(() => {
-                        btn.value = 'submit';
-                        btn.textContent = 'Submit';
-                        document.getElementById('msg').textContent = 'Message sent successfully!';
-                        setTimeout(() => {
-                            document.getElementById('msg').textContent = '';
-                        }, 5000);
+                        if (labelSpan) labelSpan.textContent = 'Send message';
+                        submitBtn.disabled = false;
+                        statusMsg.textContent = 'Message sent. Thank you for reaching out.';
                         this.reset();
+                        setTimeout(() => {
+                            statusMsg.textContent = '';
+                        }, 5000);
                     }, (err) => {
-                        btn.value = 'submit';
-                        btn.textContent = 'Submit';
-                        document.getElementById('msg').textContent = 'Failed to send message. Please try again.';
+                        if (labelSpan) labelSpan.textContent = 'Send message';
+                        submitBtn.disabled = false;
+                        statusMsg.textContent = 'Delivery failed. Please copy my email directly.';
                         console.error('EmailJS Error:', err);
                     });
             });
+        }
     </script>
 </body>
 
