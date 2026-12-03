@@ -11,8 +11,8 @@ const CONFIG = {
         TEMPLATE_ID: 'template_orawalx'
     },
     CONTACT: {
-        EMAIL: 'example@gmail.com',
-        PHONE: '+91 0123456789',
+        EMAIL: 'patelpriyam799@gmail.com',
+        PHONE: '+91 90167 64346',
         LOCATION: 'Surat, Gujarat'
     },
     SOCIAL: {
