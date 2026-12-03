@@ -13,11 +13,11 @@ const CONFIG = {
     CONTACT: {
         EMAIL: 'example@gmail.com',
         PHONE: '+91 0123456789',
-        LOCATION: 'Bhavnagar, Gujarat'
+        LOCATION: 'Surat, Gujarat'
     },
     SOCIAL: {
-        LINKEDIN: 'https://www.linkedin.com/in/dhaval-asodariya-b6a514232',
-        GITHUB: 'https://github.com/',
+        LINKEDIN: 'https://www.linkedin.com/in/priyam-mansuriya/',
+        GITHUB: 'https://github.com/priyam-3108',
         TWITTER: 'https://twitter.com',
         INSTAGRAM: 'https://instagram.com'
     }
