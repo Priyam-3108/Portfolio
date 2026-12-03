@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priyam Mansuriya - Software Engineer - Resume</title>
+    <meta name="description" content="Resume of Priyam Mansuriya, Software Engineer (L2) at Crest Infosystems, Surat. Laravel, FastAPI, React and Next.js.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+    <!--
+      ATS notes: one column, standard section names, every fact is real text in reading order,
+      no tables, icons, skill bars or images. Print with Ctrl+P → Save as PDF (A4, default margins).
+    -->
+    <style>
+        @page { size: A4; margin: 10mm 14mm 9mm; }
+        :root { --ink: #16181d; --text: #2b2f36; --muted: #5d6470; --rule: #d8dce2; --accent: #1d4f7a; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #eceef1; color: var(--text); font: 400 9.5pt/1.4 "Source Sans 3", "Segoe UI", Arial, sans-serif; }
+        main { width: 210mm; min-height: 297mm; margin: 32px auto; padding: 15mm 16mm; background: #fff; box-shadow: 0 1px 3px rgba(22, 24, 29, .08), 0 8px 24px rgba(22, 24, 29, .06); }
+        a { color: inherit; text-decoration: none; }
+
+        header { padding-bottom: 2px; }
+        h1 { margin: 0; color: var(--ink); font-size: 22pt; font-weight: 600; line-height: 1.1; }
+        .role { margin: 4px 0 8px; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
+        .contact { margin: 0; color: var(--muted); font-size: 9.5pt; }
+        .contact span + span::before { content: "|"; margin: 0 8px; color: var(--rule); }
+
+        section { margin-top: 10px; }
+        h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--accent); font-size: 11pt; font-weight: 600; }
+        h2::after { content: ""; flex: 1; border-top: 1px solid #c9ced6; }
+        p { margin: 0; }
+
+        .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+        .date { flex: none; color: var(--muted); font: 400 8.5pt "JetBrains Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+        h3 { margin: 0; color: var(--ink); font-size: 10.5pt; font-weight: 600; }
+        .company { margin-bottom: 4px; }
+        .title { color: var(--ink); }
+        .roles { margin: 2px 0 0; padding-left: 10px; border-left: 2px solid var(--accent); }
+
+        .item { margin-top: 7px; }
+        .item h4 { margin: 0; color: var(--ink); font-size: 10pt; font-weight: 600; }
+        .item h4 span { color: var(--text); font-weight: 400; }
+        .stack { flex: none; color: var(--muted); font-size: 8.75pt; }
+        ul { margin: 2px 0 0; padding-left: 16px; }
+        li { margin-top: 1px; }
+        li::marker { color: var(--muted); }
+        li a { white-space: nowrap; }
+        li strong { color: var(--ink); font-weight: 600; }
+
+        .skills { display: grid; grid-template-columns: 112px 1fr; gap: 2px 12px; margin: 0; }
+        .skills dt { color: var(--ink); font-weight: 600; }
+        .skills dd { margin: 0; }
+        .link { color: var(--accent); font: 400 8.5pt "JetBrains Mono", Consolas, monospace; }
+        .note { margin-top: 4px; color: var(--muted); font-size: 9pt; }
+
+        @media print {
+            body { background: #fff; }
+            main { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+            .item, li { break-inside: avoid; }
+        }
+        @media screen and (max-width: 820px) {
+            main { width: auto; min-height: 0; margin: 0; padding: 24px 20px; box-shadow: none; }
+            .row { flex-direction: column; gap: 0; }
+            .skills { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>Priyam Mansuriya</h1>
+            <p class="role">Software Engineer, Backend / Full Stack</p>
+            <p class="contact">
+                <span>Surat, Gujarat, India</span><span>+91 90167 64346</span><span><a href="mailto:patelpriyam799@gmail.com">patelpriyam799@gmail.com</a></span><br>
+                <span><a href="https://www.linkedin.com/in/priyam-mansuriya/">linkedin.com/in/priyam-mansuriya</a></span><span><a href="https://github.com/priyam-3108">github.com/priyam-3108</a></span><span><a href="https://portfolio.priyamtech.in/">portfolio.priyamtech.in</a></span>
+            </p>
+        </header>
+
+        <section>
+            <h2>Summary</h2>
+            <p>Software Engineer with 3 years building backend systems for client SaaS products in Laravel and FastAPI. Experienced with
+                Stripe Connect payments, LLM integrations (OpenAI, Gemini) and data pipelines with MySQL, MongoDB and Elasticsearch.</p>
+        </section>
+
+        <section>
+            <h2>Skills</h2>
+            <dl class="skills">
+                <dt>Backend</dt><dd>PHP, Laravel, Python, FastAPI, Node.js, Express, REST APIs, webhooks, queues, multi-tenant SaaS, RBAC</dd>
+                <dt>Frontend</dt><dd>JavaScript, TypeScript, React, Next.js, React Native, HTML, CSS, Tailwind CSS</dd>
+                <dt>Data</dt><dd>MySQL, MongoDB, Elasticsearch, Redis, Firebase Firestore</dd>
+                <dt>AI / LLM</dt><dd>LLM integration, prompt engineering, text-to-SQL agents, OpenAI API, OpenAI Agents SDK, Gemini API</dd>
+                <dt>Cloud, tools</dt><dd>AWS (S3, Lambda), Stripe Connect payment gateway integration, Firebase, GitHub Actions CI/CD, Git, Postman, Linux</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            <div class="row company"><h3>Crest Infosystems Pvt. Ltd., Surat</h3></div>
+            <div class="roles">
+                <div class="row"><p class="title"><strong>Software Engineer II</strong> (L2)</p><span class="date">Jul 2024 – Present</span></div>
+                <div class="row"><p class="title">Software Engineer Intern</p><span class="date">Jan 2024 – Jul 2024</span></div>
+            </div>
+
+            <div class="item">
+                <div class="row"><h4>Ride-booking platform <span>– drivers plus private security escorts</span></h4><span class="stack">Laravel 10, MySQL, Stripe Connect, Gemini API, Firestore</span></div>
+                <ul>
+                    <li><strong>Fixed failing driver and escort payouts</strong> caused by Stripe's platform balance lagging behind captured fares: a daily job now checks the balance first, pays what it covers and isolates each transfer, so one failure never blocks the rest.</li>
+                    <li><strong>Removed manual vehicle data entry</strong> with Gemini vision OCR that reads up to 20 registration photos, returns structured JSON and flags blurry or invalid documents.</li>
+                    <li><strong>Kept split payments correct</strong> for coupons and post-ride changes by separating fare charging from how it is split.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="row"><h4>Livestock management SaaS <span>– 200 farms, ~70 farmers, with an AI assistant</span></h4><span class="stack">Laravel, FastAPI, OpenAI Agents SDK, MySQL, Redis</span></div>
+                <ul>
+                    <li><strong>Fixed region mismatches in AI-generated market prices</strong> by sending region IDs, not names, and checking every returned key.</li>
+                    <li><strong>Made the AI farm assistant safe to expose</strong>: its SQL tools enforce the farmer's ID in code, not in the prompt.</li>
+                    <li><strong>Cut wasted OpenAI calls</strong> by filtering junk locations out before they reach a prompt.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="row"><h4>Product research SaaS <span>– for print-on-demand sellers</span></h4><span class="stack">Laravel 8, MySQL, MongoDB, Elasticsearch, Redis</span></div>
+                <ul>
+                    <li><strong>Capped AI and scraping costs</strong> by serving canned results to free accounts and logging every AI call.</li>
+                    <li><strong>Let admins tune AI prompts without a deploy</strong> through editable templates, and built bulk user import from Excel.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="row"><h4>Pharmacy benefits platform <span>– claims, drug pricing, prior authorization</span></h4><span class="stack">Laravel 10, Next.js, MySQL, AWS</span></div>
+                <ul>
+                    <li><strong>Matched drug prices across inconsistent sources</strong>: normalised drug names and forms so lookups find the right Cost Plus price.</li>
+                    <li><strong>Built the Cost Plus drug pricing module end to end</strong>, from the Laravel API to its Next.js screens.</li>
+                    <li><strong>Moved large claims and eligibility imports to queued jobs</strong>, so file uploads no longer block requests.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="item">
+                <div class="row"><h4>Expense Tracker <span>– web and mobile app, solo</span></h4><span class="stack">React, React Native (Expo), Node.js, MongoDB</span></div>
+                <p class="link"><a href="https://expense.priyamtech.in/">expense.priyamtech.in</a></p>
+                <ul>
+                    <li><strong>Removed ~500 duplicate expense records caused by flaky mobile syncs</strong>, then stopped new ones: offline entries carry a UUID and the API upserts on it.</li>
+                    <li><strong>Fixed expenses slipping into the previous month</strong> across time zones by storing dates as plain YYYY-MM-DD values.</li>
+                </ul>
+            </div>
+            <div class="item">
+                <h4>Freelance websites</h4>
+                <ul>
+                    <li><strong>SPANO Industry</strong> (Next.js, TypeScript): racking maker's catalog with a 3D carousel. <a href="https://priyam-3108.github.io/Spano-Industry/">priyam-3108.github.io/Spano-Industry</a></li>
+                    <li><strong>Bigwin Buildsys</strong> (HTML, CSS, JavaScript): company site for a solar and steel manufacturer. <a href="https://priyam-3108.github.io/Bigwin/">priyam-3108.github.io/Bigwin</a></li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>Education</h2>
+            <div class="row"><p><strong class="title">B.E. in Information Technology</strong>, Shantilal Shah Engineering College (GTU), Bhavnagar. CGPA 8.0 / 10</p><span class="date">2020 – 2024</span></div>
+        </section>
+    </main>
+</body>
+
+</html>
