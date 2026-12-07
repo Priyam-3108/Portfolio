@@ -1,0 +1,27 @@
+# Priyam Mansuriya
+
+> Full stack developer and AI systems engineer at Crest Infosystems (Surat, India). Specializes in production backend APIs, agentic AI workflows, and web applications built with Laravel, FastAPI, Next.js, and React.
+
+## Core Pages
+- [Portfolio Home](https://priyamtech.in/): Selected work, architecture diagrams, engineering process, principles, and contact.
+- [Resume](https://priyamtech.in/resume.html): ATS-friendly resume with work history, education (B.E. IT, SSGEC '24), and technical skills.
+
+## Technical Stack
+- Backend & APIs: Laravel, PHP, Python, FastAPI, Node.js
+- Frontend & Mobile: Next.js, React, React Native
+- Data & Search: MySQL, MongoDB, Elasticsearch, Redis, Firestore
+- AI & Integrations: OpenAI Agents SDK, Gemini, Stripe / Stripe Connect, AWS
+
+## Selected Work
+- Ride-booking platform (Client, NDA): Laravel 10 API, Stripe Connect split payouts, Gemini OCR, Persona/Checkr KYC, MySQL & Firestore.
+- Livestock SaaS (Client, NDA): Laravel monolith + FastAPI AI agent using OpenAI Agents SDK with hallucination-safe ID indirection.
+- Product research SaaS (Client, NDA): Laravel 8, Redis queues, MySQL, MongoDB, and Elasticsearch trademark search.
+- Pharmacy benefits platform (Client, NDA): Laravel 10 API, Passport OAuth2, prior-authorization pipeline, real-time drug pricing.
+- [Expense Tracker](https://expense.priyamtech.in/): Solo full-stack web and offline-first mobile app on one Node API.
+- [SPANO Industry](https://priyam-3108.github.io/Spano-Industry/): Statically exported Next.js catalog site with a custom 3D carousel.
+- [Bigwin Buildsys](https://priyam-3108.github.io/Bigwin/): Five-page static B2B site with Web3Forms lead capture.
+
+## Profiles & Contact
+- Email: patelpriyam799@gmail.com
+- GitHub: https://github.com/priyam-3108
+- LinkedIn: https://www.linkedin.com/in/priyam-mansuriya/
