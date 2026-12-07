@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <title>Offline-First Expense Tracker Architecture | Priyam Mansuriya</title>
+    <meta name="description" content="Case study: React web app and Expo React Native mobile app sharing one Node/Express/MongoDB API with SQLite offline sync and idempotent UUIDs.">
+    <meta property="og:title" content="Offline-First Expense Tracker Architecture | Priyam Mansuriya">
+    <meta property="og:description" content="Multi-client personal finance system built with Node.js, Express, MongoDB, React, and Expo React Native with SQLite offline sync.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://priyamtech.in/work/expense-tracker/">
+    <meta property="og:image" content="https://priyamtech.in/image/og-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://priyamtech.in/work/expense-tracker/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+    <link rel="stylesheet" href="/work/case-study.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://priyamtech.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://priyamtech.in/work/" },
+            { "@type": "ListItem", "position": 3, "name": "Expense Tracker", "item": "https://priyamtech.in/work/expense-tracker/" }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "Offline-First Expense Tracker Across Web, React Native, and Node.js",
+          "description": "Architecture breakdown of a solo-built personal finance tracker featuring SQLite offline queuing, idempotent UUID sync, and timezone-safe date storage.",
+          "url": "https://priyamtech.in/work/expense-tracker/",
+          "author": { "@id": "https://priyamtech.in/#person" }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="cs-nav">
+        <a class="cs-logo" href="/">pm/</a>
+        <nav class="cs-links" aria-label="Primary">
+            <a href="/work/">Work</a>
+            <a href="/#about">About</a>
+            <a href="/#process">Process</a>
+            <a href="/resume.html">Resume</a>
+        </nav>
+        <a class="cs-talk" href="/#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="cs-wrap">
+        <nav class="cs-crumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span>/</span><a href="/work/">Work</a><span>/</span><span>Expense Tracker</span>
+        </nav>
+
+        <p class="cs-label">Case Study 05 · Independent Solo Build</p>
+        <h1 class="cs-h1">Offline-first expense tracker on one Node API.</h1>
+        <p class="cs-lead">A React web app and an Expo React Native mobile app backed by a single Node/Express/MongoDB API—built with local SQLite queuing, idempotent UUID sync, and shareable read-only analytics links.</p>
+
+        <div class="cs-meta">
+            <div><span>Role</span><b>Solo Build · Full Stack</b></div>
+            <div><span>Clients</span><b>React Web · Expo Mobile</b></div>
+            <div><span>Backend</span><b>Node.js · Express · MongoDB</b></div>
+            <div><span>Live Site</span><b><a href="https://expense.priyamtech.in/" target="_blank" rel="noopener">expense.priyamtech.in ↗</a></b></div>
+        </div>
+
+        <section class="cs-sec">
+            <h2>Offline-First Sync &amp; Reliability Fixes</h2>
+            <pre class="cs-pre">Mobile Entry ──► expo-sqlite (local_expenses, client_uuid, PENDING)
+                         │ (NetInfo online)
+                         ▼
+                 POST /api/expenses/sync ──► MongoDB upsert on unique sparse client_uuid</pre>
+            <ul>
+                <li><strong>Idempotent Sync via Client UUIDs:</strong> Flaky mobile connections previously created ~500 duplicate expense records. Offline entries now carry a client-generated UUID and the Express sync controller upserts against a unique sparse <code>client_uuid</code> index so retries never duplicate rows.</li>
+                <li><strong>Timezone-Safe Date Storage:</strong> Dates are stored as validated <code>YYYY-MM-DD</code> strings rather than UTC <code>Date</code> objects, eliminating the bug where expenses logged on the 1st of a month slipped into the previous month across time zones.</li>
+                <li><strong>Dual Auth Paths:</strong> Owner routes use JWT bearer auth, while a separate 32-byte revocable token middleware (<code>sharedAuth</code>) serves read-only analytics dashboards without exposing account credentials.</li>
+                <li><strong>Exports &amp; Device Security:</strong> Streams filtered reports as CSV, Excel (<code>exceljs</code>), or PDF (<code>pdfkit</code>), and locks the mobile app on backgrounding via biometrics or PIN.</li>
+            </ul>
+        </section>
+
+        <section class="cs-sec">
+            <h2>Tech Stack</h2>
+            <ul class="cs-tags">
+                <li>Node.js</li><li>Express 4</li><li>MongoDB &amp; Mongoose</li><li>Zod</li><li>React 18</li><li>Vite</li><li>Tailwind CSS</li><li>Expo / React Native</li><li>SQLite</li>
+            </ul>
+        </section>
+
+        <section class="cs-cta">
+            <div>
+                <h2>Want to try it live or discuss architecture?</h2>
+                <p>Explore the deployed web app or reach out about backend &amp; full-stack engineering.</p>
+            </div>
+            <a class="cs-btn" href="https://expense.priyamtech.in/" target="_blank" rel="noopener">Open live app ↗</a>
+        </section>
+
+        <footer class="cs-foot">
+            <span>© 2026 Priyam Mansuriya</span>
+            <nav aria-label="Links">
+                <a href="/work/">All work</a>
+                <a href="/">Home</a>
+                <a href="/resume.html">Resume</a>
+            </nav>
+        </footer>
+    </main>
+</body>
+</html>

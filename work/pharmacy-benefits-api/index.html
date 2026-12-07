@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <title>Pharmacy Benefits API Architecture | Priyam Mansuriya</title>
+    <meta name="description" content="Case study: Laravel 10 Passport OAuth2 pharmacy benefits API with Cost Plus Drugs pricing matching, FDB Cloud Connector, and prior-auth workflows.">
+    <meta property="og:title" content="Pharmacy Benefits API Architecture | Priyam Mansuriya">
+    <meta property="og:description" content="Pharmacy benefits and prior-authorization platform built on Laravel 10, Passport OAuth2, MySQL, S3, and real-time drug pricing APIs.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://priyamtech.in/work/pharmacy-benefits-api/">
+    <meta property="og:image" content="https://priyamtech.in/image/og-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://priyamtech.in/work/pharmacy-benefits-api/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+    <link rel="stylesheet" href="/work/case-study.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://priyamtech.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://priyamtech.in/work/" },
+            { "@type": "ListItem", "position": 3, "name": "Pharmacy Benefits API", "item": "https://priyamtech.in/work/pharmacy-benefits-api/" }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "Pharmacy Benefits & Prior-Authorization API Architecture",
+          "description": "Sanitized architecture breakdown of a Laravel 10 PBM platform integrating FDB Cloud Connector, Cost Plus Drugs pricing, and dynamic prior-auth forms.",
+          "url": "https://priyamtech.in/work/pharmacy-benefits-api/",
+          "author": { "@id": "https://priyamtech.in/#person" }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="cs-nav">
+        <a class="cs-logo" href="/">pm/</a>
+        <nav class="cs-links" aria-label="Primary">
+            <a href="/work/">Work</a>
+            <a href="/#about">About</a>
+            <a href="/#process">Process</a>
+            <a href="/resume.html">Resume</a>
+        </nav>
+        <a class="cs-talk" href="/#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="cs-wrap">
+        <nav class="cs-crumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span>/</span><a href="/work/">Work</a><span>/</span><span>Pharmacy Benefits API</span>
+        </nav>
+
+        <p class="cs-label">Case Study 04 · Client Product (Under NDA)</p>
+        <h1 class="cs-h1">Pharmacy benefits &amp; prior-authorization platform.</h1>
+        <p class="cs-lead">A Laravel 10 Passport OAuth2 API powering member eligibility, drug reference lookup, real-time cost-plus pricing, claims exports, and dynamic prior-authorization review pipelines.</p>
+
+        <div class="cs-meta">
+            <div><span>Role</span><b>Backend &amp; Integrations</b></div>
+            <div><span>Auth</span><b>Passport OAuth2 &amp; Sanctum</b></div>
+            <div><span>API Surface</span><b>31 Namespaced Controllers</b></div>
+            <div><span>Status</span><b>Production (NDA)</b></div>
+        </div>
+
+        <section class="cs-sec">
+            <h2>Core Domain Workflows</h2>
+            <ul>
+                <li><strong>Drug Lookup &amp; Cost-Plus Price Matching:</strong> Queries the FDB Cloud Connector API for packaged drug data and therapeutic equivalents (with <code>Cache::remember</code>), then normalizes drug name and form variants to match against the Cost Plus Drugs pricelist—factoring markup, shipping, dispensing fee, and pack size.</li>
+                <li><strong>Dynamic Prior-Authorization Pipeline:</strong> Template-driven form builder (<code>pa_form_templates</code>, <code>pa_form_fields</code>, submissions, attachments, and reviewer comments) supporting submit, approve, reject, and request-more-info transitions.</li>
+                <li><strong>PBM Data Ingestion &amp; Document Generation:</strong> Asynchronous queue jobs (<code>ExcelImportJob</code>, <code>FormularyDataJob</code>) ingest claims, eligibility, and accumulator files, while TCPDF and DomPDF generate member ID cards and claim reports uploaded to AWS S3.</li>
+            </ul>
+        </section>
+
+        <section class="cs-sec">
+            <h2>Tech Stack</h2>
+            <ul class="cs-tags">
+                <li>Laravel 10</li><li>PHP 8.1+</li><li>Passport OAuth2</li><li>MySQL</li><li>FDB Cloud</li><li>Cost Plus Drugs API</li><li>AWS S3</li><li>TCPDF &amp; DomPDF</li><li>Maatwebsite Excel</li>
+            </ul>
+        </section>
+
+        <section class="cs-cta">
+            <div>
+                <h2>Next case study: Expense Tracker</h2>
+                <p>See how a solo web + React Native mobile app stays offline-first on one Node API.</p>
+            </div>
+            <a class="cs-btn" href="/work/expense-tracker/">Next case study →</a>
+        </section>
+
+        <footer class="cs-foot">
+            <span>© 2026 Priyam Mansuriya</span>
+            <nav aria-label="Links">
+                <a href="/work/">All work</a>
+                <a href="/">Home</a>
+                <a href="/resume.html">Resume</a>
+            </nav>
+        </footer>
+    </main>
+</body>
+</html>
