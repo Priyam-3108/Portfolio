@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <title>Product Research SaaS Architecture | Priyam Mansuriya</title>
+    <meta name="description" content="Case study: Print-on-demand research SaaS routing data across MySQL, MongoDB, and Elasticsearch with Redis queues and Stripe credit tiers.">
+    <meta property="og:title" content="Product Research SaaS Architecture | Priyam Mansuriya">
+    <meta property="og:description" content="Polyglot Laravel 8 SaaS architecture combining MySQL, MongoDB time-series history, Elasticsearch trademark search, and Redis queues.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://priyamtech.in/work/product-research-saas/">
+    <meta property="og:image" content="https://priyamtech.in/image/og-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://priyamtech.in/work/product-research-saas/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+    <link rel="stylesheet" href="/work/case-study.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://priyamtech.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://priyamtech.in/work/" },
+            { "@type": "ListItem", "position": 3, "name": "Product Research SaaS", "item": "https://priyamtech.in/work/product-research-saas/" }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "Polyglot Product Research SaaS Across MySQL, MongoDB, and Elasticsearch",
+          "description": "Architecture breakdown of a print-on-demand market research platform using three databases by access pattern, Redis queues, and Stripe credit gating.",
+          "url": "https://priyamtech.in/work/product-research-saas/",
+          "author": { "@id": "https://priyamtech.in/#person" }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="cs-nav">
+        <a class="cs-logo" href="/">pm/</a>
+        <nav class="cs-links" aria-label="Primary">
+            <a href="/work/">Work</a>
+            <a href="/#about">About</a>
+            <a href="/#process">Process</a>
+            <a href="/resume.html">Resume</a>
+        </nav>
+        <a class="cs-talk" href="/#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="cs-wrap">
+        <nav class="cs-crumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span>/</span><a href="/work/">Work</a><span>/</span><span>Product Research SaaS</span>
+        </nav>
+
+        <p class="cs-label">Case Study 03 · Client Product (Under NDA)</p>
+        <h1 class="cs-h1">Product research SaaS across MySQL, MongoDB &amp; Elasticsearch.</h1>
+        <p class="cs-lead">A subscription research platform for print-on-demand sellers—combining marketplace product tracking, trademark conflict search, and AI listing generation behind tiered Stripe plans and credit middleware.</p>
+
+        <div class="cs-meta">
+            <div><span>Role</span><b>Full Stack Engineer</b></div>
+            <div><span>Data Stores</span><b>MySQL · MongoDB · ES</b></div>
+            <div><span>Automation</span><b>~65 Artisan Commands</b></div>
+            <div><span>Status</span><b>Production (NDA)</b></div>
+        </div>
+
+        <section class="cs-sec">
+            <h2>Polyglot Persistence by Access Pattern</h2>
+            <p>As product price-history and trademark datasets scaled, a single relational database became a bottleneck. The platform splits storage across three engines based on workload:</p>
+            <ul>
+                <li><strong>MySQL (115 Migrations):</strong> Relational source of truth for user accounts, Stripe subscriptions, credit counters, and per-country marketplace tables.</li>
+                <li><strong>MongoDB:</strong> Stores high-volume product BSR/price history and keyword records migrated out of MySQL to keep relational tables lean.</li>
+                <li><strong>Elasticsearch (8.x):</strong> Powers exact, phrase, and broad trademark search against an indexed trademark corpus synced hourly/daily from EU (TMDN) and other registries via a staging queue.</li>
+            </ul>
+        </section>
+
+        <section class="cs-sec">
+            <h2>Externalized Scraping &amp; Cost Controls</h2>
+            <ul>
+                <li><strong>Isolated Scrape Microservice:</strong> Rather than running anti-bot and proxy rotation inside the Laravel monolith, product lookups and parallel bulk fetches (<code>curl_multi_*</code>) call an external scraping service, with single-product requests queued on Redis (<code>ScrapeProduct</code>, 600s timeout, 3 retries).</li>
+                <li><strong>Middleware-Driven Credit Gating:</strong> Custom middleware (<code>PaidToolAccess</code>, <code>FreeToolAccess</code>, <code>RequestCapsToolAccess</code>) enforces plan quotas before controllers execute; free-tier users receive static canned datasets so they cannot trigger live scraper or AI API spend.</li>
+                <li><strong>Admin-Configurable AI Prompts:</strong> Niche and listing generation templates live in the database <code>settings</code> table, allowing prompt and model tuning without code deploys.</li>
+            </ul>
+        </section>
+
+        <section class="cs-sec">
+            <h2>Tech Stack</h2>
+            <ul class="cs-tags">
+                <li>Laravel 8</li><li>MySQL</li><li>MongoDB</li><li>Elasticsearch</li><li>Redis</li><li>Stripe Cashier</li><li>WebSockets</li><li>MailerLite</li><li>JWT &amp; 2FA</li>
+            </ul>
+        </section>
+
+        <section class="cs-cta">
+            <div>
+                <h2>Next case study: Pharmacy Benefits API</h2>
+                <p>See how real-time drug pricing and prior-authorization workflows are modeled in Laravel 10.</p>
+            </div>
+            <a class="cs-btn" href="/work/pharmacy-benefits-api/">Next case study →</a>
+        </section>
+
+        <footer class="cs-foot">
+            <span>© 2026 Priyam Mansuriya</span>
+            <nav aria-label="Links">
+                <a href="/work/">All work</a>
+                <a href="/">Home</a>
+                <a href="/resume.html">Resume</a>
+            </nav>
+        </footer>
+    </main>
+</body>
+</html>

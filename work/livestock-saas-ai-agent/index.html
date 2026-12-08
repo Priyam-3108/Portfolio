@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <title>Livestock SaaS &amp; FastAPI AI Agent | Priyam Mansuriya</title>
+    <meta name="description" content="Case study: Multi-tenant Laravel SaaS (286 migrations) paired with a FastAPI OpenAI Agents SDK service using hallucination-safe ID indirection.">
+    <meta property="og:title" content="Livestock SaaS &amp; FastAPI AI Agent | Priyam Mansuriya">
+    <meta property="og:description" content="Farm-scoped Laravel monolith and FastAPI AI agent with parameterized SQL isolation, Redis TTL caching, and S3 report exports.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://priyamtech.in/work/livestock-saas-ai-agent/">
+    <meta property="og:image" content="https://priyamtech.in/image/og-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://priyamtech.in/work/livestock-saas-ai-agent/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+    <link rel="stylesheet" href="/work/case-study.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://priyamtech.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://priyamtech.in/work/" },
+            { "@type": "ListItem", "position": 3, "name": "Livestock SaaS & AI Agent", "item": "https://priyamtech.in/work/livestock-saas-ai-agent/" }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "Multi-Tenant Livestock SaaS & Hallucination-Safe FastAPI AI Agent",
+          "description": "Architecture breakdown of a 286-migration Laravel SaaS platform and companion FastAPI OpenAI Agents SDK service for natural-language herd analytics.",
+          "url": "https://priyamtech.in/work/livestock-saas-ai-agent/",
+          "author": { "@id": "https://priyamtech.in/#person" }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="cs-nav">
+        <a class="cs-logo" href="/">pm/</a>
+        <nav class="cs-links" aria-label="Primary">
+            <a href="/work/">Work</a>
+            <a href="/#about">About</a>
+            <a href="/#process">Process</a>
+            <a href="/resume.html">Resume</a>
+        </nav>
+        <a class="cs-talk" href="/#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="cs-wrap">
+        <nav class="cs-crumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span>/</span><a href="/work/">Work</a><span>/</span><span>Livestock SaaS &amp; AI Agent</span>
+        </nav>
+
+        <p class="cs-label">Case Study 02 · Client Product (Under NDA)</p>
+        <h1 class="cs-h1">Multi-tenant livestock SaaS with a plain-English AI agent.</h1>
+        <p class="cs-lead">A farm-management platform serving ~200 farms and ~70 active farmers, combining a 286-migration Laravel monolith with a dedicated FastAPI + OpenAI Agents SDK service for natural-language herd and admin analytics.</p>
+
+        <div class="cs-meta">
+            <div><span>Role</span><b>Full Stack &amp; AI Agent</b></div>
+            <div><span>Monolith</span><b>286 Migrations · ~25 Repos</b></div>
+            <div><span>AI Service</span><b>FastAPI · OpenAI Agents SDK</b></div>
+            <div><span>Status</span><b>Production (NDA)</b></div>
+        </div>
+
+        <section class="cs-sec">
+            <h2>1. Core Laravel SaaS Platform</h2>
+            <p>The core platform replaces spreadsheets with per-animal EID/RFID record keeping, breeding and health logs, recurring cost tracking, Stripe subscriptions, and automated daily herd valuation.</p>
+            <ul>
+                <li><strong>Farm-Scoped Multi-Tenancy:</strong> Domain tables carry <code>farm_uuid</code> foreign keys and repository interfaces (~25 interface/implementation pairs) scope queries per authenticated farm, supporting cross-user farm sharing via permission tables.</li>
+                <li><strong>Staggered Nightly Valuation Pipeline:</strong> Three dependency-ordered cron jobs (<code>valuation:calculate</code> → <code>valuation:fetch-ai-prices</code> → <code>valuation:map-prices</code>) aggregate live animal weights, query regional market prices via OpenAI in 25-location batches, and compute <code>total_value_cents</code> per farm.</li>
+                <li><strong>ID-Indirection Against LLM Hallucinations:</strong> Instead of trusting the model to echo back raw city/region strings, the valuation job sends opaque caller-supplied region IDs and validates every returned key against the original request set before writing to MySQL.</li>
+            </ul>
+        </section>
+
+        <section class="cs-sec">
+            <h2>2. FastAPI AI Agent Service</h2>
+            <p>To let farmers and platform admins query relational tables in plain English without exposing raw SQL generation, a companion Python 3.10 / FastAPI service wraps the OpenAI Agents SDK (<code>gpt-4o-mini</code>) around a fixed toolbox of parameterized SQL <code>@function_tool</code> functions.</p>
+            <pre class="cs-pre">"What's my herd worth?" ──► FastAPI (/ai-agent-chat) ──► SecurityService (regex guardrail)
+                                                               │
+                                                               ▼
+                           MySQL ◄── FilterBuilder (user_id) ◄── OpenAI Agents SDK Runner
+                             │                                 ▲
+                             └── SQL error signature ──────────┘ (bounded self-correction retry)</pre>
+            <ul>
+                <li><strong>Query-Layer Tenant Isolation:</strong> <code>FilterBuilder</code> hardcodes <code>user_id = %s</code> and demo-user exclusions into every parameterized <code>WHERE</code> clause, so prompt injection cannot bypass tenant boundaries.</li>
+                <li><strong>SQL Error Self-Correction Loop:</strong> When a tool returns a retryable error signature, <code>ContextManager</code> injects the error context back into the agent runner (bounded by <code>max_retries</code>) so the model can correct tool parameters automatically.</li>
+                <li><strong>Admin Analytics &amp; S3 Reports:</strong> A separate <code>X-Admin-Key</code>-protected agent runs cross-tenant anomaly detection (standard-deviation thresholds), caches results in Redis with graceful degradation, and exports styled Excel/CSV/PDF reports to S3—ignoring any model-supplied bucket overrides.</li>
+            </ul>
+        </section>
+
+        <section class="cs-sec">
+            <h2>Tech Stack</h2>
+            <ul class="cs-tags">
+                <li>Laravel</li><li>Python 3.10</li><li>FastAPI</li><li>OpenAI Agents SDK</li><li>MySQL 8</li><li>Redis</li><li>Stripe</li><li>AWS S3</li><li>DomPDF</li><li>OpenPyXL</li>
+            </ul>
+        </section>
+
+        <section class="cs-cta">
+            <div>
+                <h2>Next case study: Product Research SaaS</h2>
+                <p>See how queries are routed across MySQL, MongoDB, and Elasticsearch at scale.</p>
+            </div>
+            <a class="cs-btn" href="/work/product-research-saas/">Next case study →</a>
+        </section>
+
+        <footer class="cs-foot">
+            <span>© 2026 Priyam Mansuriya</span>
+            <nav aria-label="Links">
+                <a href="/work/">All work</a>
+                <a href="/">Home</a>
+                <a href="/resume.html">Resume</a>
+            </nav>
+        </footer>
+    </main>
+</body>
+</html>

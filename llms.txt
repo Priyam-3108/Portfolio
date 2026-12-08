@@ -4,7 +4,15 @@
 
 ## Core Pages
 - [Portfolio Home](https://priyamtech.in/): Selected work, architecture diagrams, engineering process, principles, and contact.
+- [Selected Work & Case Studies](https://priyamtech.in/work/): Hub of production architecture breakdowns.
 - [Resume](https://priyamtech.in/resume.html): ATS-friendly resume with work history, education (B.E. IT, SSGEC '24), and technical skills.
+
+## Case Studies
+- [Ride-Booking Platform](https://priyamtech.in/work/ride-booking-platform/): Laravel 10 multi-role API, Stripe Connect split payouts, cancellation preview engine, and Gemini 2.5 Flash OCR.
+- [Livestock SaaS & AI Agent](https://priyamtech.in/work/livestock-saas-ai-agent/): 286-migration Laravel monolith + FastAPI OpenAI Agents SDK service with hallucination-safe ID indirection.
+- [Product Research SaaS](https://priyamtech.in/work/product-research-saas/): Polyglot Laravel 8 architecture across MySQL, MongoDB, and Elasticsearch.
+- [Pharmacy Benefits API](https://priyamtech.in/work/pharmacy-benefits-api/): Laravel 10 Passport OAuth2 API with FDB Cloud, Cost Plus Drugs pricing, and prior-auth workflows.
+- [Expense Tracker](https://priyamtech.in/work/expense-tracker/): React web + Expo React Native mobile app on one Node/Express/MongoDB API with SQLite offline sync.
 
 ## Technical Stack
 - Backend & APIs: Laravel, PHP, Python, FastAPI, Node.js
