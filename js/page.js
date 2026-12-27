@@ -23,7 +23,7 @@ function smooth() {
 
 /** A slim pill nav that appears once the hero has scrolled away. */
 function pillNav() {
-  const nav = document.querySelector(".pill-nav"), links = nav.querySelectorAll("a");
+  const nav = document.querySelector(".pill-nav"), links = nav.querySelectorAll("a, button");
   const f = () => {
     const on = scrollY > innerHeight * 0.85;
     nav.classList.toggle("on", on); nav.setAttribute("aria-hidden", String(!on));
@@ -71,12 +71,21 @@ function sectionBuilds() {
   secs.forEach((s) => io.observe(s));
 }
 
+/** The stack marquee can be paused (it moves for longer than 5 s). */
+function marqueePause() {
+  const sec = document.querySelector(".clients"), btn = sec.querySelector(".mq-pause");
+  btn.addEventListener("click", () => {
+    const paused = sec.classList.toggle("paused");
+    btn.setAttribute("aria-pressed", String(paused)); btn.textContent = paused ? "Play" : "Pause";
+  });
+}
+
 /** Work filters: show the cards of one kind. */
 function workFilters() {
   const tabs = document.querySelectorAll(".filters [data-filter]"), cards = document.querySelectorAll(".wk-card");
   tabs.forEach((t) => t.addEventListener("click", () => {
     const f = t.dataset.filter;
-    tabs.forEach((x) => x.setAttribute("aria-selected", String(x === t)));
+    tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
     cards.forEach((c) => { c.hidden = f !== "All" && c.dataset.kind !== f; });
     window.ScrollTrigger?.refresh();
   }));
@@ -110,30 +119,23 @@ function processPin() {
   });
 }
 
-/** Principles: one at a time, the words rising in. */
-const PRINCIPLES = [
-  ["Clean architecture under the hood, calm precision on the surface, built to hold up in production.", "Architecture"],
-  ["Every payment is retried, every webhook is idempotent, every AI answer points at a real row.", "Reliability"],
-  ["Pick the database for the question you'll ask it, not the one you already know.", "Data"],
-];
-function principles() {
-  const sec = document.querySelector(".quotes"), text = sec.querySelector(".q-text"), who = sec.querySelector(".q-who span"), count = sec.querySelector(".q-count");
-  const [prev, next] = sec.querySelectorAll(".q-nav button");
-  let i = 0;
-  const show = (k) => {
-    i = (k + PRINCIPLES.length) % PRINCIPLES.length;
-    const [q, topic] = PRINCIPLES[i], n = String(i + 1).padStart(2, "0");
-    count.textContent = `${n} / ${String(PRINCIPLES.length).padStart(2, "0")}`;
-    who.textContent = `Principle ${n} · ${topic}`;
-    text.textContent = "";
-    `“${q}”`.split(" ").forEach((w, j) => {
-      if (j) text.append(" ");
-      const s = document.createElement("span"); s.className = "qw"; s.textContent = w; text.append(s);
-    });
-    if (motion) gsap.from(text.querySelectorAll(".qw"), { opacity: 0, y: 14, stagger: 0.025, duration: 0.5, ease: "power3.out" });
+/** The phone menu: a native modal <dialog> (it traps focus, closes on Esc and hands focus back). The page stops scrolling under it. */
+function menu() {
+  const dlg = document.getElementById("menu"), btns = document.querySelectorAll("[data-menu]");
+  if (!dlg?.showModal) return;                      // no dialog support: the buttons stay hidden
+  const state = (open) => {
+    btns.forEach((b) => b.setAttribute("aria-expanded", String(open)));
+    document.documentElement.classList.toggle("menu-open", open);
+    if (open) window.__lenis?.stop(); else window.__lenis?.start();
   };
-  prev.addEventListener("click", () => show(i - 1));
-  next.addEventListener("click", () => show(i + 1));
+  btns.forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", () => { dlg.showModal(); state(true); });
+  });
+  dlg.addEventListener("close", () => state(false));
+  dlg.querySelector(".mm-close").addEventListener("click", () => dlg.close());
+  // scrolling comes back synchronously: "close" fires a task later, after the glide to the section has been asked for
+  dlg.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { state(false); dlg.close(); }));
 }
 
 /** Contact details and profile links come from config.js. */
@@ -200,7 +202,7 @@ sectionBuilds();
 workFilters();
 workChip();
 processPin();
-principles();
+menu();
 contact();
 clock();
 copyEmail();

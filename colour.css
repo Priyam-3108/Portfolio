@@ -1,0 +1,55 @@
+/* Colour layer ("multiplayer"). Loaded after style.css; remove its <link> in index.html to go back to black and white.
+   The UI stays monochrome. Colour comes from the work (logos, screenshots, diagram roles) and from the design-tool idea:
+   each build cursor is a teammate with its own colour, and one selection blue marks whatever is selected or active. */
+:root { --sel: #2f8cff; --on: #3ddc84; }
+
+/* stack: each tool's real logo, in its own colours */
+.mq-track img { height: .78em; width: auto; flex: none; margin-right: -26px; }
+.mq-track img.ink { filter: invert(1); } /* black marks on the dark ground */
+
+/* the work and the hero portrait in their real colours (the About photo stays black and white) */
+.wk-frame img, .portrait img { filter: none; }
+
+/* architecture diagrams: one colour per role (the core service stays white) */
+.arch { --c-client: #5aa9ff; --c-ext: #ffb547; --c-store: #3ddc84; --c-queue: #ff7ab6; }
+.arch .ab.c rect { stroke: var(--c-client); fill: color-mix(in srgb, var(--c-client) 9%, #0b0b0b); }
+.arch .ab.x rect { stroke: var(--c-ext); fill: color-mix(in srgb, var(--c-ext) 8%, #0b0b0b); }
+.arch .ab.s rect { stroke: var(--c-store); fill: color-mix(in srgb, var(--c-store) 8%, #0b0b0b); }
+.arch .ab.q rect { stroke: var(--c-queue); fill: color-mix(in srgb, var(--c-queue) 8%, #0b0b0b); }
+.arch .ab.c .s { fill: color-mix(in srgb, var(--c-client) 70%, #fff); }
+.arch .ab.x .s { fill: color-mix(in srgb, var(--c-ext) 70%, #fff); }
+.arch .ab.s .s { fill: color-mix(in srgb, var(--c-store) 70%, #fff); }
+.arch .ab.q .s { fill: color-mix(in srgb, var(--c-queue) 70%, #fff); }
+/* requests flow along the lines while a card is hovered */
+.wk-card:hover .arch .e, .cs-fig:hover .arch .e { stroke-dasharray: 6 6; animation: flow .9s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+
+/* the crew: five teammate colours, in the hero and in every section build */
+.agent:nth-child(5n+1) { --ac: #2f8cff; }
+.agent:nth-child(5n+2) { --ac: #3ddc84; }
+.agent:nth-child(5n+3) { --ac: #ff8a3d; }
+.agent:nth-child(5n+4) { --ac: #ff5c93; }
+.agent:nth-child(5n+5) { --ac: #ffd23f; }
+.agent svg, .agent.inv svg { fill: var(--ac); stroke: #fff; }
+.agent .tag, .agent.inv .tag { background: var(--ac); border-color: var(--ac); color: #0a0a0a; font-weight: 600; }
+.agent .ripple { border-color: var(--ac); }
+
+/* selection blue: skeletons, the active layer, your own hover box, focus, progress, hovered rows */
+.sk { border-color: var(--sel); background: rgba(47, 140, 255, .07); }
+.sk span, .you span { background: var(--sel); color: #fff; }
+.you { border-color: var(--sel); }
+.you::after { color: var(--sel); }
+.ly.on { background: rgba(47, 140, 255, .16); box-shadow: inset 2px 0 0 var(--sel); }
+.st-bar b, .pr-bar b { background: var(--sel); }
+.wk-card:hover .wk-frame { outline-color: var(--sel); }
+:focus-visible { outline-color: var(--sel); }
+.ct-field input:focus, .ct-field textarea:focus { border-bottom-color: var(--sel); box-shadow: 0 1px 0 var(--sel); }
+.pin > summary { background: var(--sel); color: #fff; }
+::selection { background: var(--sel); color: #fff; }
+.rc-row:hover { background: var(--sel); color: #fff; }
+.rc-row:hover .rc-year, .rc-row:hover .rc-proj { color: rgba(255, 255, 255, .78); }
+
+/* "open to work" and the clock are live: green */
+.avail i, .ct-time i { background: var(--on); box-shadow: 0 0 0 4px rgba(61, 220, 132, .18); }
+
+@media (prefers-reduced-motion: reduce) { .wk-card:hover .arch .e, .cs-fig:hover .arch .e { animation: none; } }

@@ -1,0 +1,18 @@
+/* Architecture diagrams (svg.arch): the NDA work cards on the home page and the case study pages. Role colours live in colour.css. */
+.arch { display: block; width: 100%; height: 100%; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); }
+.arch .gl { fill: none; stroke: rgba(255, 255, 255, .05); }
+.arch .h { font: 500 13px var(--mono); letter-spacing: .14em; fill: var(--dim); }
+.arch .ab rect { fill: #111; stroke: rgba(255, 255, 255, .28); }
+.arch .ab.k rect { fill: #161616; stroke: #fff; stroke-width: 1.4; }
+.arch .ab.x rect { stroke-dasharray: 5 4; }
+.arch .ab.s rect { fill: #0d0d0d; stroke: rgba(255, 255, 255, .45); }
+.arch .ab.q rect { fill: #121212; stroke: rgba(255, 255, 255, .35); stroke-dasharray: 2 3; }
+.arch .t { font: 600 18px var(--sans); fill: var(--fg); }
+.arch .ab.k .t { font: 800 22px var(--display); font-variation-settings: "wdth" 70; text-transform: uppercase; }
+.arch .s { font: 500 13px var(--mono); fill: #a3a3a0; }
+.arch .ab.k .m rect { fill: #0e0e0e; stroke: rgba(255, 255, 255, .22); stroke-width: 1; }
+.arch .m text { font: 500 15px var(--mono); fill: var(--fg); }
+.arch .e { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.2; }
+.arch .e.d { stroke-dasharray: 4 4; }
+.arch .ah { fill: rgba(255, 255, 255, .75); }
+.arch .l { font: 500 12px var(--mono); fill: var(--fg); paint-order: stroke; stroke: #0a0a0a; stroke-width: 4px; }
