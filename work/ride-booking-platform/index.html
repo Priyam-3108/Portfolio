@@ -18,6 +18,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
     <link rel="stylesheet" href="/work/case-study.css">
+    <link rel="stylesheet" href="/diagram.css">
+    <link rel="stylesheet" href="/colour.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -69,6 +71,8 @@
             <div><span>Status</span><b>Production (NDA)</b></div>
         </div>
 
+        <figure class="cs-fig"><svg class="arch" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ride-booking platform architecture diagram"><defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" class="gl"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect width="1400" height="600" fill="url(#g)"/><text class="h" x="24" y="34">SYSTEM FLOW — RIDE-BOOKING PLATFORM</text><g class="ab c"><rect x="40" y="110" width="260" height="80"/><text class="t" x="56" y="138">Rider app</text><text class="s" x="56" y="160">Flutter · OTP per role</text></g><g class="ab c"><rect x="40" y="230" width="260" height="80"/><text class="t" x="56" y="258">Driver · Guard · Escort</text><text class="s" x="56" y="280">Live GPS · job offers</text></g><g class="ab c"><rect x="40" y="350" width="260" height="80"/><text class="t" x="56" y="378">Admin panel</text><text class="s" x="56" y="400">Moderation · finance</text></g><g class="ab k"><rect x="450" y="110" width="420" height="320"/><text class="t" x="466" y="138">Laravel 10 API</text><text class="s" x="466" y="160">/v1 routes · Sanctum</text><text class="s" x="466" y="178">Thin controllers → services</text><g class="m"><rect x="466" y="200" width="388" height="56"/><text x="482" y="233">Cancellation preview engine</text></g><g class="m"><rect x="466" y="268" width="388" height="56"/><text x="482" y="301">Payment distribution</text></g><g class="m"><rect x="466" y="336" width="388" height="56"/><text x="482" y="369">Retry + backoff on externals</text></g></g><g class="ab x"><rect x="1020" y="80" width="300" height="76"/><text class="t" x="1036" y="108">Stripe Connect</text><text class="s" x="1036" y="130">Split payouts · retries</text></g><g class="ab x"><rect x="1020" y="176" width="300" height="76"/><text class="t" x="1036" y="204">Gemini OCR</text><text class="s" x="1036" y="226">ID &amp; licence parsing</text></g><g class="ab x"><rect x="1020" y="272" width="300" height="76"/><text class="t" x="1036" y="300">Compliance APIs</text><text class="s" x="1036" y="322">KYC · background checks</text></g><g class="ab x"><rect x="1020" y="368" width="300" height="76"/><text class="t" x="1036" y="396">FCM</text><text class="s" x="1036" y="418">Push notifications</text></g><g class="ab s"><rect x="450" y="480" width="200" height="76"/><text class="t" x="466" y="508">MySQL</text><text class="s" x="466" y="530">Source of truth</text></g><g class="ab s"><rect x="670" y="480" width="200" height="76"/><text class="t" x="686" y="508">Firestore</text><text class="s" x="686" y="530">Live ride state</text></g><path class="e" d="M300 150 L450 150" marker-end="url(#ah)"/><path class="e" d="M300 270 L450 270" marker-end="url(#ah)"/><path class="e" d="M300 390 L450 390" marker-end="url(#ah)"/><path class="e" d="M870 118 L1020 118" marker-end="url(#ah)"/><path class="e" d="M870 214 L1020 214" marker-end="url(#ah)"/><path class="e" d="M870 310 L1020 310" marker-end="url(#ah)"/><path class="e" d="M870 406 L1020 406" marker-end="url(#ah)"/><path class="e d" d="M1020 132 L900 132" marker-end="url(#ah)"/><text class="l" x="960.0" y="150" text-anchor="middle">webhooks</text><path class="e" d="M550 430 L550 480" marker-end="url(#ah)"/><path class="e" d="M770 430 L770 480" marker-end="url(#ah)"/><text class="l" x="812" y="462" text-anchor="middle">mirror</text></svg></figure>
+
         <section class="cs-sec">
             <h2>The Engineering Problem</h2>
             <p>Standard ride-hailing models assume a 1:1 driver-to-rider trip. Here, a single ride can require a driver plus multiple security guards or escorts, each with independent onboarding, compliance verification (identity and background checks), per-role OTP handoffs, and separate payout splits from a single captured fare.</p>
@@ -76,16 +80,10 @@
 
         <section class="cs-sec">
             <h2>Layered Architecture</h2>
-            <p>The backend follows a strict thin-controller, fat-service convention across 47 API controllers and 47 domain services, keeping HTTP validation separate from business rules and external webhooks.</p>
-            <pre class="cs-pre">Mobile Clients (/v1/* · Sanctum) ──► Thin Controllers ──► Domain Services ──► MySQL (Source of Truth)
-                                                                │
-                                  ┌─────────────────────────────┼─────────────────────────────┐
-                                  ▼                             ▼                             ▼
-                           Stripe Connect                  Firestore                   Gemini 2.5 Flash
-                     (Split payouts &amp; retries)      (Live ride &amp; rate state)       (Registration OCR)</pre>
+            <p>The backend follows a strict thin-controller, fat-service convention across 47 API controllers and 47 domain services, keeping HTTP validation separate from business rules and external webhooks.</p>
             <ul>
-                <li><strong>Payment Orchestration vs. Distribution:</strong> Charge capture (<code>RidePaymentService</code>) is isolated from fund splitting (<code>RidePaymentDistributionService</code>) so coupon-subsidized rides and post-ride modification charges follow distinct split rules across driver, guard, escort, and platform accounts.</li>
-                <li><strong>Cancellation Preview Engine:</strong> <code>CancellationPolicyEngine</code> is shared between <code>CancellationPreviewService</code> and <code>RideCancellationService</code>, guaranteeing that the fee previewed to the rider matches the fee executed on confirmation.</li>
+                <li><strong>Payment Orchestration vs. Distribution:</strong> Charge capture is isolated from fund splitting, so coupon-subsidized rides and post-ride modification charges follow distinct split rules across driver, guard, escort, and platform accounts.</li>
+                <li><strong>Cancellation Preview Engine:</strong> One cancellation policy engine is shared by the fee preview and the actual cancellation, guaranteeing that the fee previewed to the rider matches the fee executed on confirmation.</li>
                 <li><strong>Dual-Store State:</strong> MySQL acts as the relational source of truth (145+ migrations), while Firestore mirrors live ride state and dynamic pricing config (cached for 30 minutes) for low-latency mobile updates.</li>
             </ul>
         </section>
@@ -93,17 +91,17 @@
         <section class="cs-sec">
             <h2>Key Technical Highlights</h2>
             <ul>
-                <li><strong>Balance-Gated Payout Retries:</strong> A daily scheduled command checks the platform's available Stripe balance before re-queuing <code>pending_balance</code> transfers oldest-first, stopping cleanly before an overdraw.</li>
-                <li><strong>Per-Role OTP Authentication:</strong> Generates separate 4-digit OTPs per rider, guard, and escort on a booking; verifying the rider code transitions the ride to <code>in_progress</code> and syncs Firestore.</li>
-                <li><strong>Gemini 2.5 Flash Document OCR:</strong> Accepts up to 20 multi-angle vehicle registration photos, constrains output with <code>responseMimeType: application/json</code>, and wraps the HTTP call in exponential backoff (3 attempts) with CAPTCHA/HTML block detection.</li>
-                <li><strong>Compliance Webhooks:</strong> Asynchronous Persona (identity KYC) and Checkr (background check) webhooks update personnel eligibility alongside ZIP-code risk scoring.</li>
+                <li><strong>Balance-Gated Payout Retries:</strong> A daily scheduled command checks the platform's available Stripe balance before re-queuing pending transfers oldest-first, stopping cleanly before an overdraw.</li>
+                <li><strong>Per-Role OTP Authentication:</strong> Generates separate 4-digit OTPs per rider, guard, and escort on a booking; verifying the rider code starts the ride and syncs Firestore.</li>
+                <li><strong>Gemini 2.5 Flash Document OCR:</strong> Accepts up to 20 multi-angle vehicle registration photos, constrains output to JSON, and wraps the HTTP call in exponential backoff (3 attempts) with CAPTCHA/HTML block detection.</li>
+                <li><strong>Compliance Webhooks:</strong> Asynchronous identity-verification (KYC) and background-check webhooks update personnel eligibility alongside ZIP-code risk scoring.</li>
             </ul>
         </section>
 
         <section class="cs-sec">
             <h2>Tech Stack</h2>
             <ul class="cs-tags">
-                <li>Laravel 10</li><li>PHP 8.1+</li><li>MySQL</li><li>Firestore</li><li>Stripe Connect</li><li>Sanctum</li><li>Gemini 2.5 Flash</li><li>FCM</li><li>AWS S3</li><li>Persona &amp; Checkr</li>
+                <li>Laravel 10</li><li>PHP 8.1+</li><li>MySQL</li><li>Firestore</li><li>Stripe Connect</li><li>Sanctum</li><li>Gemini 2.5 Flash</li><li>FCM</li><li>AWS S3</li><li>KYC &amp; background-check APIs</li>
             </ul>
         </section>
 

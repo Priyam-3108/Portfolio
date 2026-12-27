@@ -18,6 +18,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
     <link rel="stylesheet" href="/work/case-study.css">
+    <link rel="stylesheet" href="/diagram.css">
+    <link rel="stylesheet" href="/colour.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -69,6 +71,8 @@
             <div><span>Status</span><b>Production (NDA)</b></div>
         </div>
 
+        <figure class="cs-fig"><svg class="arch" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Product research SaaS architecture diagram"><defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" class="gl"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect width="1000" height="625" fill="url(#g)"/><text class="h" x="24" y="34">SYSTEM FLOW — PRODUCT RESEARCH SAAS</text><g class="ab c"><rect x="30" y="80" width="220" height="74"/><text class="t" x="46" y="108">Seller dashboard</text><text class="s" x="46" y="130">Research tools</text></g><g class="ab c"><rect x="30" y="174" width="220" height="74"/><text class="t" x="46" y="202">Extension / API</text><text class="s" x="46" y="224">JWT · 2FA</text></g><g class="ab c"><rect x="30" y="268" width="220" height="74"/><text class="t" x="46" y="296">Admin backoffice</text><text class="s" x="46" y="318">Plans · coupons · CMS</text></g><g class="ab k"><rect x="330" y="80" width="320" height="170"/><text class="t" x="346" y="108">Laravel 8 monolith</text><text class="s" x="346" y="130">Plan &amp; credit middleware</text><text class="s" x="346" y="148">Service layer</text><text class="s" x="346" y="166">AI listing generator</text></g><g class="ab x"><rect x="740" y="80" width="230" height="74"/><text class="t" x="756" y="108">Stripe</text><text class="s" x="756" y="130">Tiered subscriptions</text></g><g class="ab x"><rect x="740" y="174" width="230" height="74"/><text class="t" x="756" y="202">OpenAI</text><text class="s" x="756" y="224">GPT-4o listings</text></g><g class="ab x"><rect x="740" y="268" width="230" height="74"/><text class="t" x="756" y="296">Email platform</text><text class="s" x="756" y="318">Lifecycle email</text></g><g class="ab q"><rect x="330" y="300" width="150" height="74"/><text class="t" x="346" y="328">Redis queue</text><text class="s" x="346" y="350">Throttled jobs</text></g><g class="ab x"><rect x="500" y="300" width="150" height="74"/><text class="t" x="516" y="328">Scrape service</text><text class="s" x="516" y="350">Amazon data</text></g><g class="ab s"><rect x="330" y="515" width="190" height="74"/><text class="t" x="346" y="543">MySQL</text><text class="s" x="346" y="565">Accounts · credits</text></g><g class="ab s"><rect x="540" y="440" width="190" height="74"/><text class="t" x="556" y="468">MongoDB</text><text class="s" x="556" y="490">Product catalog</text></g><g class="ab s"><rect x="750" y="515" width="220" height="74"/><text class="t" x="766" y="543">Elasticsearch</text><text class="s" x="766" y="565">Trademark search</text></g><path class="e" d="M250 117 L330 117" marker-end="url(#ah)"/><path class="e" d="M250 211 L330 211" marker-end="url(#ah)"/><path class="e" d="M250 305 L290 305 L290 230 L330 230" marker-end="url(#ah)"/><path class="e" d="M650 117 L740 117" marker-end="url(#ah)"/><path class="e" d="M650 211 L740 211" marker-end="url(#ah)"/><path class="e" d="M650 305 L740 305" marker-end="url(#ah)"/><path class="e" d="M405 250 L405 300" marker-end="url(#ah)"/><path class="e" d="M480 337 L500 337" marker-end="url(#ah)"/><path class="e" d="M575 374 L575 440" marker-end="url(#ah)"/><text class="l" x="615" y="412" text-anchor="middle">products</text><path class="e" d="M400 374 L400 515" marker-end="url(#ah)"/><path class="e" d="M650 230 L695 230 L695 420 L860 420 L860 515" marker-end="url(#ah)"/><text class="l" x="905" y="470" text-anchor="middle">trademarks</text></svg></figure>
+
         <section class="cs-sec">
             <h2>Polyglot Persistence by Access Pattern</h2>
             <p>As product price-history and trademark datasets scaled, a single relational database became a bottleneck. The platform splits storage across three engines based on workload:</p>
@@ -82,16 +86,16 @@
         <section class="cs-sec">
             <h2>Externalized Scraping &amp; Cost Controls</h2>
             <ul>
-                <li><strong>Isolated Scrape Microservice:</strong> Rather than running anti-bot and proxy rotation inside the Laravel monolith, product lookups and parallel bulk fetches (<code>curl_multi_*</code>) call an external scraping service, with single-product requests queued on Redis (<code>ScrapeProduct</code>, 600s timeout, 3 retries).</li>
-                <li><strong>Middleware-Driven Credit Gating:</strong> Custom middleware (<code>PaidToolAccess</code>, <code>FreeToolAccess</code>, <code>RequestCapsToolAccess</code>) enforces plan quotas before controllers execute; free-tier users receive static canned datasets so they cannot trigger live scraper or AI API spend.</li>
-                <li><strong>Admin-Configurable AI Prompts:</strong> Niche and listing generation templates live in the database <code>settings</code> table, allowing prompt and model tuning without code deploys.</li>
+                <li><strong>Isolated Scrape Microservice:</strong> Rather than running anti-bot and proxy rotation inside the Laravel monolith, product lookups and parallel bulk fetches call an external scraping service, with single-product requests queued on Redis (600 s timeout, 3 retries).</li>
+                <li><strong>Middleware-Driven Credit Gating:</strong> Custom middleware enforces plan quotas before controllers execute; free-tier users receive static canned datasets so they cannot trigger live scraper or AI API spend.</li>
+                <li><strong>Admin-Configurable AI Prompts:</strong> Niche and listing generation templates live in the database, allowing prompt and model tuning without code deploys.</li>
             </ul>
         </section>
 
         <section class="cs-sec">
             <h2>Tech Stack</h2>
             <ul class="cs-tags">
-                <li>Laravel 8</li><li>MySQL</li><li>MongoDB</li><li>Elasticsearch</li><li>Redis</li><li>Stripe Cashier</li><li>WebSockets</li><li>MailerLite</li><li>JWT &amp; 2FA</li>
+                <li>Laravel 8</li><li>MySQL</li><li>MongoDB</li><li>Elasticsearch</li><li>Redis</li><li>Stripe Cashier</li><li>WebSockets</li><li>Lifecycle email</li><li>JWT &amp; 2FA</li>
             </ul>
         </section>
 

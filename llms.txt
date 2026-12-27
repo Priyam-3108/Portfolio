@@ -1,6 +1,6 @@
 # Priyam Mansuriya
 
-> Full stack developer and AI systems engineer at Crest Infosystems (Surat, India). Specializes in production backend APIs, agentic AI workflows, and web applications built with Laravel, FastAPI, Next.js, and React.
+> Software Engineer (L2), backend and full stack, at Crest Infosystems (Surat, India). Specializes in production backend APIs, agentic AI workflows, and web applications built with Laravel, FastAPI, Next.js, and React.
 
 ## Core Pages
 - [Portfolio Home](https://priyamtech.in/): Selected work, architecture diagrams, engineering process, principles, and contact.
@@ -11,7 +11,7 @@
 - [Ride-Booking Platform](https://priyamtech.in/work/ride-booking-platform/): Laravel 10 multi-role API, Stripe Connect split payouts, cancellation preview engine, and Gemini 2.5 Flash OCR.
 - [Livestock SaaS & AI Agent](https://priyamtech.in/work/livestock-saas-ai-agent/): 286-migration Laravel monolith + FastAPI OpenAI Agents SDK service with hallucination-safe ID indirection.
 - [Product Research SaaS](https://priyamtech.in/work/product-research-saas/): Polyglot Laravel 8 architecture across MySQL, MongoDB, and Elasticsearch.
-- [Pharmacy Benefits API](https://priyamtech.in/work/pharmacy-benefits-api/): Laravel 10 Passport OAuth2 API with FDB Cloud, Cost Plus Drugs pricing, and prior-auth workflows.
+- [Pharmacy Benefits API](https://priyamtech.in/work/pharmacy-benefits-api/): Laravel 10 Passport OAuth2 API with drug reference data, cost-plus drug pricing, and prior-auth workflows.
 - [Expense Tracker](https://priyamtech.in/work/expense-tracker/): React web + Expo React Native mobile app on one Node/Express/MongoDB API with SQLite offline sync.
 
 ## Technical Stack
@@ -21,7 +21,7 @@
 - AI & Integrations: OpenAI Agents SDK, Gemini, Stripe / Stripe Connect, AWS
 
 ## Selected Work
-- Ride-booking platform (Client, NDA): Laravel 10 API, Stripe Connect split payouts, Gemini OCR, Persona/Checkr KYC, MySQL & Firestore.
+- Ride-booking platform (Client, NDA): Laravel 10 API, Stripe Connect split payouts, Gemini OCR, KYC and background-check webhooks, MySQL & Firestore.
 - Livestock SaaS (Client, NDA): Laravel monolith + FastAPI AI agent using OpenAI Agents SDK with hallucination-safe ID indirection.
 - Product research SaaS (Client, NDA): Laravel 8, Redis queues, MySQL, MongoDB, and Elasticsearch trademark search.
 - Pharmacy benefits platform (Client, NDA): Laravel 10 API, Passport OAuth2, prior-authorization pipeline, real-time drug pricing.

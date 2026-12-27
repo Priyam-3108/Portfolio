@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050505">
     <title>Pharmacy Benefits API Architecture | Priyam Mansuriya</title>
-    <meta name="description" content="Case study: Laravel 10 Passport OAuth2 pharmacy benefits API with Cost Plus Drugs pricing matching, FDB Cloud Connector, and prior-auth workflows.">
+    <meta name="description" content="Case study: Laravel 10 Passport OAuth2 pharmacy benefits API with cost-plus drug price matching, drug reference data, and prior-auth workflows.">
     <meta property="og:title" content="Pharmacy Benefits API Architecture | Priyam Mansuriya">
     <meta property="og:description" content="Pharmacy benefits and prior-authorization platform built on Laravel 10, Passport OAuth2, MySQL, S3, and real-time drug pricing APIs.">
     <meta property="og:type" content="article">
@@ -18,6 +18,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
     <link rel="stylesheet" href="/work/case-study.css">
+    <link rel="stylesheet" href="/diagram.css">
+    <link rel="stylesheet" href="/colour.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -33,7 +35,7 @@
         {
           "@type": "TechArticle",
           "headline": "Pharmacy Benefits & Prior-Authorization API Architecture",
-          "description": "Sanitized architecture breakdown of a Laravel 10 PBM platform integrating FDB Cloud Connector, Cost Plus Drugs pricing, and dynamic prior-auth forms.",
+          "description": "Sanitized architecture breakdown of a Laravel 10 PBM platform integrating drug reference data, cost-plus drug pricing, and dynamic prior-auth forms.",
           "url": "https://priyamtech.in/work/pharmacy-benefits-api/",
           "author": { "@id": "https://priyamtech.in/#person" }
         }
@@ -69,19 +71,21 @@
             <div><span>Status</span><b>Production (NDA)</b></div>
         </div>
 
+        <figure class="cs-fig"><svg class="arch" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pharmacy benefits platform architecture diagram"><defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" class="gl"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect width="1000" height="625" fill="url(#g)"/><text class="h" x="24" y="34">SYSTEM FLOW — PHARMACY BENEFITS PLATFORM</text><g class="ab c"><rect x="30" y="80" width="220" height="74"/><text class="t" x="46" y="108">Member portal</text><text class="s" x="46" y="130">Claims · drug lookup</text></g><g class="ab c"><rect x="30" y="174" width="220" height="74"/><text class="t" x="46" y="202">Staff console</text><text class="s" x="46" y="224">Formularies · groups</text></g><g class="ab c"><rect x="30" y="268" width="220" height="74"/><text class="t" x="46" y="296">PBM data files</text><text class="s" x="46" y="318">Claims · eligibility</text></g><g class="ab k"><rect x="330" y="80" width="320" height="190"/><text class="t" x="346" y="108">Laravel 10 API</text><text class="s" x="346" y="130">Passport OAuth2</text><text class="s" x="346" y="148">Prior-auth pipeline</text><text class="s" x="346" y="166">Form builder · review</text><text class="s" x="346" y="184">Import jobs</text></g><g class="ab x"><rect x="740" y="80" width="230" height="74"/><text class="t" x="756" y="108">Cost-plus pricing</text><text class="s" x="756" y="130">Real-time pricing</text></g><g class="ab x"><rect x="740" y="174" width="230" height="74"/><text class="t" x="756" y="202">Drug reference API</text><text class="s" x="756" y="224">Drug reference data</text></g><g class="ab x"><rect x="740" y="268" width="230" height="74"/><text class="t" x="756" y="296">AWS S3</text><text class="s" x="756" y="318">Exports · ID cards</text></g><g class="ab q"><rect x="330" y="330" width="320" height="74"/><text class="t" x="346" y="358">PDF · Excel</text><text class="s" x="346" y="380">Claim documents · reports</text></g><g class="ab s"><rect x="330" y="470" width="150" height="74"/><text class="t" x="346" y="498">MySQL</text><text class="s" x="346" y="520">Members → claims</text></g><g class="ab s"><rect x="500" y="470" width="150" height="74"/><text class="t" x="516" y="498">Cache</text><text class="s" x="516" y="520">Pricing lookups</text></g><path class="e" d="M250 117 L330 117" marker-end="url(#ah)"/><path class="e" d="M250 211 L330 211" marker-end="url(#ah)"/><path class="e" d="M250 305 L290 305 L290 250 L330 250" marker-end="url(#ah)"/><path class="e" d="M650 117 L740 117" marker-end="url(#ah)"/><path class="e" d="M650 211 L740 211" marker-end="url(#ah)"/><path class="e" d="M650 305 L740 305" marker-end="url(#ah)"/><path class="e" d="M490 270 L490 330" marker-end="url(#ah)"/><path class="e" d="M405 404 L405 470" marker-end="url(#ah)"/><path class="e" d="M575 404 L575 470" marker-end="url(#ah)"/></svg></figure>
+
         <section class="cs-sec">
             <h2>Core Domain Workflows</h2>
             <ul>
-                <li><strong>Drug Lookup &amp; Cost-Plus Price Matching:</strong> Queries the FDB Cloud Connector API for packaged drug data and therapeutic equivalents (with <code>Cache::remember</code>), then normalizes drug name and form variants to match against the Cost Plus Drugs pricelist—factoring markup, shipping, dispensing fee, and pack size.</li>
-                <li><strong>Dynamic Prior-Authorization Pipeline:</strong> Template-driven form builder (<code>pa_form_templates</code>, <code>pa_form_fields</code>, submissions, attachments, and reviewer comments) supporting submit, approve, reject, and request-more-info transitions.</li>
-                <li><strong>PBM Data Ingestion &amp; Document Generation:</strong> Asynchronous queue jobs (<code>ExcelImportJob</code>, <code>FormularyDataJob</code>) ingest claims, eligibility, and accumulator files, while TCPDF and DomPDF generate member ID cards and claim reports uploaded to AWS S3.</li>
+                <li><strong>Drug Lookup &amp; Cost-Plus Price Matching:</strong> Queries a drug reference data API for packaged drugs and therapeutic equivalents (cached), then normalizes drug name and form variants to match against a cost-plus pharmacy price list—factoring markup, shipping, dispensing fee, and pack size.</li>
+                <li><strong>Dynamic Prior-Authorization Pipeline:</strong> Template-driven form builder (templates, fields, submissions, attachments, and reviewer comments) supporting submit, approve, reject, and request-more-info transitions.</li>
+                <li><strong>PBM Data Ingestion &amp; Document Generation:</strong> Asynchronous queue jobs ingest claims, eligibility, and accumulator files, while TCPDF and DomPDF generate member ID cards and claim reports uploaded to AWS S3.</li>
             </ul>
         </section>
 
         <section class="cs-sec">
             <h2>Tech Stack</h2>
             <ul class="cs-tags">
-                <li>Laravel 10</li><li>PHP 8.1+</li><li>Passport OAuth2</li><li>MySQL</li><li>FDB Cloud</li><li>Cost Plus Drugs API</li><li>AWS S3</li><li>TCPDF &amp; DomPDF</li><li>Maatwebsite Excel</li>
+                <li>Laravel 10</li><li>PHP 8.1+</li><li>Passport OAuth2</li><li>MySQL</li><li>Drug reference API</li><li>Cost-plus pricing API</li><li>AWS S3</li><li>TCPDF &amp; DomPDF</li><li>Maatwebsite Excel</li>
             </ul>
         </section>
 

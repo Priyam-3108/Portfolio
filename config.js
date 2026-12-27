@@ -12,14 +12,11 @@ const CONFIG = {
     },
     CONTACT: {
         EMAIL: 'patelpriyam799@gmail.com',
-        PHONE: '+91 90167 64346',
         LOCATION: 'Surat, Gujarat'
     },
     SOCIAL: {
         LINKEDIN: 'https://www.linkedin.com/in/priyam-mansuriya/',
-        GITHUB: 'https://github.com/priyam-3108',
-        TWITTER: 'https://twitter.com',
-        INSTAGRAM: 'https://instagram.com'
+        GITHUB: 'https://github.com/priyam-3108'
     }
 };
 

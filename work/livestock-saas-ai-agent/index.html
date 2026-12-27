@@ -18,6 +18,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
     <link rel="stylesheet" href="/work/case-study.css">
+    <link rel="stylesheet" href="/diagram.css">
+    <link rel="stylesheet" href="/colour.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -60,7 +62,7 @@
 
         <p class="cs-label">Case Study 02 · Client Product (Under NDA)</p>
         <h1 class="cs-h1">Multi-tenant livestock SaaS with a plain-English AI agent.</h1>
-        <p class="cs-lead">A farm-management platform serving ~200 farms and ~70 active farmers, combining a 286-migration Laravel monolith with a dedicated FastAPI + OpenAI Agents SDK service for natural-language herd and admin analytics.</p>
+        <p class="cs-lead">A farm-management platform serving ~200 farms on ~70 farmer accounts (single- and multi-farm plans), combining a 286-migration Laravel monolith with a dedicated FastAPI + OpenAI Agents SDK service for natural-language herd and admin analytics.</p>
 
         <div class="cs-meta">
             <div><span>Role</span><b>Full Stack &amp; AI Agent</b></div>
@@ -69,12 +71,14 @@
             <div><span>Status</span><b>Production (NDA)</b></div>
         </div>
 
+        <figure class="cs-fig"><svg class="arch" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Livestock management SaaS architecture diagram"><defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" class="gl"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect width="1000" height="625" fill="url(#g)"/><text class="h" x="24" y="34">SYSTEM FLOW — LIVESTOCK MANAGEMENT SAAS</text><g class="ab c"><rect x="30" y="80" width="220" height="74"/><text class="t" x="46" y="108">Farm web app</text><text class="s" x="46" y="130">Blade · per-farm roles</text></g><g class="ab c"><rect x="30" y="174" width="220" height="74"/><text class="t" x="46" y="202">Mobile API /v1</text><text class="s" x="46" y="224">JWT · Apple / Google</text></g><g class="ab c"><rect x="30" y="268" width="220" height="74"/><text class="t" x="46" y="296">RFID scanners</text><text class="s" x="46" y="318">Session ingestion</text></g><g class="ab k"><rect x="330" y="80" width="320" height="190"/><text class="t" x="346" y="108">Laravel monolith</text><text class="s" x="346" y="130">~25 repositories</text><text class="s" x="346" y="148">Farm-scoped tenancy</text><text class="s" x="346" y="166">AI report service</text><text class="s" x="346" y="184">Nightly valuation job</text></g><g class="ab k"><rect x="330" y="330" width="320" height="120"/><text class="t" x="346" y="358">FastAPI AI agent</text><text class="s" x="346" y="380">OpenAI Agents SDK</text><text class="s" x="346" y="398">Tool registry · SQL retry</text></g><g class="ab x"><rect x="740" y="80" width="230" height="74"/><text class="t" x="756" y="108">OpenAI</text><text class="s" x="756" y="130">Reports · price estimates</text></g><g class="ab x"><rect x="740" y="174" width="230" height="74"/><text class="t" x="756" y="202">Stripe</text><text class="s" x="756" y="224">Subscriptions</text></g><g class="ab x"><rect x="740" y="268" width="230" height="74"/><text class="t" x="756" y="296">AWS S3</text><text class="s" x="756" y="318">Files · PDF exports</text></g><g class="ab s"><rect x="330" y="515" width="150" height="74"/><text class="t" x="346" y="543">MySQL</text><text class="s" x="346" y="565">Farm-scoped</text></g><g class="ab s"><rect x="500" y="515" width="150" height="74"/><text class="t" x="516" y="543">Redis</text><text class="s" x="516" y="565">Agent memory</text></g><g class="ab c"><rect x="30" y="380" width="220" height="74"/><text class="t" x="46" y="408">Ask in English</text><text class="s" x="46" y="430">&quot;What&#x27;s my herd worth?&quot;</text></g><path class="e" d="M250 117 L330 117" marker-end="url(#ah)"/><path class="e" d="M250 211 L330 211" marker-end="url(#ah)"/><path class="e" d="M250 305 L290 305 L290 250 L330 250" marker-end="url(#ah)"/><path class="e" d="M250 417 L330 417" marker-end="url(#ah)"/><path class="e" d="M650 117 L740 117" marker-end="url(#ah)"/><path class="e" d="M650 211 L740 211" marker-end="url(#ah)"/><path class="e" d="M650 305 L740 305" marker-end="url(#ah)"/><path class="e" d="M400 270 L400 330" marker-end="url(#ah)"/><path class="e" d="M380 450 L380 515" marker-end="url(#ah)"/><text class="l" x="455" y="490" text-anchor="middle">parameterized SQL</text><path class="e" d="M580 450 L580 515" marker-end="url(#ah)"/></svg></figure>
+
         <section class="cs-sec">
             <h2>1. Core Laravel SaaS Platform</h2>
             <p>The core platform replaces spreadsheets with per-animal EID/RFID record keeping, breeding and health logs, recurring cost tracking, Stripe subscriptions, and automated daily herd valuation.</p>
             <ul>
-                <li><strong>Farm-Scoped Multi-Tenancy:</strong> Domain tables carry <code>farm_uuid</code> foreign keys and repository interfaces (~25 interface/implementation pairs) scope queries per authenticated farm, supporting cross-user farm sharing via permission tables.</li>
-                <li><strong>Staggered Nightly Valuation Pipeline:</strong> Three dependency-ordered cron jobs (<code>valuation:calculate</code> → <code>valuation:fetch-ai-prices</code> → <code>valuation:map-prices</code>) aggregate live animal weights, query regional market prices via OpenAI in 25-location batches, and compute <code>total_value_cents</code> per farm.</li>
+                <li><strong>Farm-Scoped Multi-Tenancy:</strong> Domain tables carry a farm key and repository interfaces (~25 interface/implementation pairs) scope queries per authenticated farm, supporting cross-user farm sharing via permission tables.</li>
+                <li><strong>Staggered Nightly Valuation Pipeline:</strong> Three dependency-ordered nightly jobs (calculate → fetch AI prices → map prices) aggregate live animal weights, query regional market prices via OpenAI in 25-location batches, and compute each farm's total herd value.</li>
                 <li><strong>ID-Indirection Against LLM Hallucinations:</strong> Instead of trusting the model to echo back raw city/region strings, the valuation job sends opaque caller-supplied region IDs and validates every returned key against the original request set before writing to MySQL.</li>
             </ul>
         </section>
@@ -82,16 +86,16 @@
         <section class="cs-sec">
             <h2>2. FastAPI AI Agent Service</h2>
             <p>To let farmers and platform admins query relational tables in plain English without exposing raw SQL generation, a companion Python 3.10 / FastAPI service wraps the OpenAI Agents SDK (<code>gpt-4o-mini</code>) around a fixed toolbox of parameterized SQL <code>@function_tool</code> functions.</p>
-            <pre class="cs-pre">"What's my herd worth?" ──► FastAPI (/ai-agent-chat) ──► SecurityService (regex guardrail)
+            <pre class="cs-pre">"What's my herd worth?" ──► FastAPI (agent endpoint) ──► Regex input guardrail
                                                                │
                                                                ▼
-                           MySQL ◄── FilterBuilder (user_id) ◄── OpenAI Agents SDK Runner
+                           MySQL ◄── Tenant filter (user ID) ◄── OpenAI Agents SDK Runner
                              │                                 ▲
                              └── SQL error signature ──────────┘ (bounded self-correction retry)</pre>
             <ul>
-                <li><strong>Query-Layer Tenant Isolation:</strong> <code>FilterBuilder</code> hardcodes <code>user_id = %s</code> and demo-user exclusions into every parameterized <code>WHERE</code> clause, so prompt injection cannot bypass tenant boundaries.</li>
-                <li><strong>SQL Error Self-Correction Loop:</strong> When a tool returns a retryable error signature, <code>ContextManager</code> injects the error context back into the agent runner (bounded by <code>max_retries</code>) so the model can correct tool parameters automatically.</li>
-                <li><strong>Admin Analytics &amp; S3 Reports:</strong> A separate <code>X-Admin-Key</code>-protected agent runs cross-tenant anomaly detection (standard-deviation thresholds), caches results in Redis with graceful degradation, and exports styled Excel/CSV/PDF reports to S3—ignoring any model-supplied bucket overrides.</li>
+                <li><strong>Query-Layer Tenant Isolation:</strong> A shared filter builder hardcodes the farmer's ID and demo-user exclusions into every parameterized <code>WHERE</code> clause, so prompt injection cannot bypass tenant boundaries.</li>
+                <li><strong>SQL Error Self-Correction Loop:</strong> When a tool returns a retryable error signature, a context manager injects the error context back into the agent runner (with a bounded retry count) so the model can correct tool parameters automatically.</li>
+                <li><strong>Admin Analytics &amp; S3 Reports:</strong> A separate admin-key-protected agent runs cross-tenant anomaly detection (standard-deviation thresholds), caches results in Redis with graceful degradation, and exports styled Excel/CSV/PDF reports to S3—ignoring any model-supplied bucket overrides.</li>
             </ul>
         </section>
 
